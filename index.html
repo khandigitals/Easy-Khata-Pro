@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Easy Khata</title>
+<style>
+:root{--r:#e8452c;--o:#f29a2e;--bg:#f4f4f6;--t:#2b1a0e;--g:#2e9e4f;--m:#8a8a8a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--t);padding:64px 0 80px}
+header{position:fixed;top:0;left:0;right:0;height:56px;background:linear-gradient(90deg,var(--o),var(--r));color:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;z-index:5;font-weight:700}
+header .t{flex:1;font-size:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer}
+header button{background:#fff4;padding:6px 10px}
+main{padding:12px;max-width:640px;margin:auto}
+.c{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px #0001}
+.r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #eee}
+.r:last-child{border:0}
+.m{color:var(--m);font-size:13px}
+.red{color:var(--r);font-weight:700}
+.grn{color:var(--g);font-weight:700}
+button{background:var(--r);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;font-weight:600;cursor:pointer}
+button.o{background:#fff;color:var(--r);border:1px solid var(--r)}
+button.g{background:var(--g)}
+button.w{width:100%}
+button.s{padding:5px 9px;font-size:13px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;font-size:15px;margin:3px 0 10px;font-family:inherit;background:#fff}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gr3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st{background:#fff7f3;border-radius:12px;padding:12px}
+.st b{display:block;font-size:17px;margin-top:4px}
+.tabs{display:flex;background:#fff;border-radius:12px;padding:4px;margin-bottom:12px}
+.tabs button{flex:1;background:none;color:var(--m);padding:8px}
+.tabs button.on{background:var(--r);color:#fff}
+.tile{background:#fff;border:1px solid #fbd5c8;border-radius:16px;padding:14px 6px;text-align:center;font-weight:600;color:#5a2a10;cursor:pointer;font-size:14px}
+.tile i{display:block;font-style:normal;font-size:28px;margin-bottom:4px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;padding:6px 0;box-shadow:0 -2px 8px #0002;z-index:5}
+nav button{flex:1;background:none;color:var(--m);font-size:11px;padding:4px 0}
+nav button.on{color:var(--r)}
+.ov{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sh{background:#fff;width:100%;max-width:640px;border-radius:18px 18px 0 0;padding:18px;max-height:90vh;overflow:auto}
+.sh h3{margin:0 0 10px}
+.sh table td{padding:5px 0}
+@media print{body *{visibility:hidden}.sh,.sh *{visibility:visible}.sh{position:fixed;left:0;top:0;right:0;bottom:auto;max-height:none;border-radius:0;box-shadow:none}.noprint{display:none!important}.ov{background:none}}
+</style></head>
+<body>
+<header id="hd"></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// Easy Khata: cloud sync aur phone OTP login
+// Pehle Supabase project banayein, phir neeche URL aur anon key paste karein.
+// Ye script app ki script se PEHLE load honi chahiye:
+
+const SB_URL = 'https://plswglflvpkggudrkbzb.supabase.co';
+const SB_KEY = 'sb_publishable_fAAV2Iw0scuihqN4eWXHNA_HoK_vtj6';
+const sb = supabase.createClient(SB_URL, SB_KEY);
+
+const Cloud = {
+  // Email par 6 digit ka code jata hai
+  async sendOtp(email) {
+    const { error } = await sb.auth.signInWithOtp({ email });
+    if (error) throw error;
+  },
+  async verifyOtp(email, token) {
+    const { error } = await sb.auth.verifyOtp({ email, token, type: 'email' });
+    if (error) throw error;
+  },
+  async session() {
+    const { data } = await sb.auth.getSession();
+    return data.session;
+  },
+  async profile() {
+    const { data, error } = await sb.from('profiles')
+      .select('email,plan,plan_expires_at,blocked').maybeSingle();
+    if (error) throw error;
+    return data;
+  },
+  // Pro ka mutalliq status: plan pro ho aur expiry future mein ho
+  async isPro() {
+    const p = await this.profile();
+    return !!p && p.plan === 'pro' && new Date(p.plan_expires_at) > new Date();
+  },
+  async load() {
+    const { data, error } = await sb.from('business_data').select('data').maybeSingle();
+    if (error) throw error;
+    return data ? data.data : null;
+  },
+  async save(obj) {
+    const { data: { user } } = await sb.auth.getUser();
+    const { error } = await sb.from('business_data').upsert({
+      user_id: user.id,
+      data: obj,
+      updated_at: new Date().toISOString()
+    });
+    if (error) throw error;
+  },
+  async logout() {
+    await sb.auth.signOut();
+  }
+};
+
+// Har change par 1.5 second baad cloud par save (baar baar request na jaye)
+let _syncTimer = null;
+function cloudSave(obj) {
+  clearTimeout(_syncTimer);
+  _syncTimer = setTimeout(() => {
+    Cloud.save(obj).catch(e => console.warn('Sync nahi hua:', e.message));
+  }, 1500);
+}
+
+</script>
+<script>
+const K='easykhata-v2';
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S)S={pin:'',cur:null,biz:[]};
+function mkBiz(n){return{id:uid(),name:n,phone:'',addr:'',parties:[],cash:[],stock:[],bills:[],staff:[],exp:[],mv:[],bin:[]}}
+let CLOUD_USER=null,BOOTING=true,LOGIN_EMAIL='',LOGIN_SENT=false;
+const persist=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(CLOUD_USER)cloudSave(S)};
+const B=()=>S.biz.find(b=>b.id===S.cur);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs=n=>'Rs '+Math.round(n||0).toLocaleString('en-PK');
+const td=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const pBal=p=>sum(p.tx,t=>t.k==='u'?t.a:-t.a);
+const cBal=(b,m)=>sum(b.cash.filter(c=>c.m===m),c=>c.t==='in'?c.a:-c.a);
+let tab='home',unlocked=!S.pin,per='all',ctab={},BL=null;
+if(!S.biz.length){S.biz.push(mkBiz('Mera Karobar'))}
+if(!S.biz.find(b=>b.id===S.cur))S.cur=S.biz[0].id;
+
+/* ---------- sheets & forms ---------- */
+function openSheet(h){document.body.insertAdjacentHTML('beforeend',`<div class="ov" onclick="if(event.target===this)closeAll()"><div class="sh">${h}</div></div>`)}
+function sheetSet(h){const s=document.querySelector('.ov .sh');if(s)s.innerHTML=h;else openSheet(h)}
+function closeAll(){document.querySelectorAll('.ov').forEach(x=>x.remove())}
+function form(title,fields,cb){
+  window._ff=fields;window._fcb=cb;
+  openSheet(`<h3>${title}</h3>`+fields.map(f=>`<label class="m">${f.l}</label>`+(f.o?
+    `<select id="f_${f.k}">${f.o.map(x=>`<option value="${x[0]}" ${f.v===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select>`:
+    `<input id="f_${f.k}" type="${f.t||'text'}" value="${esc(f.v??'')}">`)).join('')+
+    `<button class="w" onclick="sub()">Save karein</button><button class="o w" style="margin-top:8px" onclick="closeAll()">Cancel</button>`);
+}
+function sub(){
+  const o={};let ok=true;
+  window._ff.forEach(f=>{const el=$('#f_'+f.k);let v=el.value.trim();if(f.t==='number')v=parseFloat(v)||0;if(f.req&&!v){ok=false;el.style.borderColor='red'}o[f.k]=v});
+  if(!ok){alert('Zaroori fields bharein');return}
+  window._fcb(o);persist();closeAll();render();
+}
+function printDoc(h,extra=''){closeAll();openSheet(`<div class="prn">${h}</div>${extra}<div class="gr noprint" style="margin-top:14px"><button onclick="window.print()">🖨 Print / PDF</button><button class="o" onclick="shareTxt(document.querySelector('.prn').innerText)">↗ Share</button></div>`)}
+function shareTxt(t){if(navigator.share)navigator.share({text:t}).catch(()=>{});else navigator.clipboard?.writeText(t).then(()=>alert('Copy ho gaya'))}
+function tb(page,cur,arr){return `<div class="tabs">${arr.map(([k,l])=>`<button class="${k===cur?'on':''}" onclick="ctab.${page}='${k}';render()">${l}</button>`).join('')}</div>`}
+function del(arr,id){
+  if(!confirm('Recycle Bin mein bhejein?'))return;
+  const b=B();const it=b[arr].find(x=>x.id===id);
+  if(it)b.bin.unshift({kind:arr,item:it,at:td()});
+  b[arr]=b[arr].filter(x=>x.id!==id);persist();render();
+}
+
+/* ---------- parties ---------- */
+function addParty(){form('Naya Party',[{k:'n',l:'Naam',req:1},{k:'ph',l:'Phone',t:'tel'},{k:'ty',l:'Type',o:[['c','Customer'],['s','Supplier']]}],o=>B().parties.unshift({id:uid(),n:o.n,ph:o.ph,ty:o.ty,tx:[]}))}
+function editParty(id){const p=B().parties.find(x=>x.id===id);form('Party edit karein',[{k:'n',l:'Naam',req:1,v:p.n},{k:'ph',l:'Phone',t:'tel',v:p.ph},{k:'ty',l:'Type',o:[['c','Customer'],['s','Supplier']],v:p.ty}],o=>Object.assign(p,{n:o.n,ph:o.ph,ty:o.ty}))}
+function pd(id){
+  const p=B().parties.find(x=>x.id===id),bl=pBal(p);
+  openSheet(`<h3>${esc(p.n)} <span class="m">${p.ty==='s'?'Supplier':'Customer'}</span></h3><div class="m">${esc(p.ph)}</div>
+  <h2 class="${bl>0?'grn':bl<0?'red':''}">${bl>0?'Lena hai ':bl<0?'Dena hai ':'Settled '}${rs(Math.abs(bl))}</h2>
+  <div class="gr"><button onclick="tx('${id}','u')">Udhaar / Bill (+)</button><button class="g" onclick="tx('${id}','w')">Wasooli (-)</button></div>
+  <div class="gr" style="margin-top:8px"><button class="o" onclick="printStmt('${id}')">🖨 Statement / PDF</button><button class="o" onclick="editParty('${id}')">✏ Edit</button></div>
+  <h4>Transactions</h4>${p.tx.map(t=>`<div class="r"><div><b>${t.k==='u'?'Udhaar':'Wasooli'}</b> <span class="m">${t.d}</span><div class="m">${esc(t.nt)}</div></div>
+  <div><b class="${t.k==='u'?'grn':'red'}">${rs(t.a)}</b> ${t.ref?'':`<button class="o s" onclick="delTx('${id}','${t.id}')">🗑</button>`}</div></div>`).join('')||'<p class="m">Koi entry nahi</p>'}
+  <button class="o w" style="margin-top:12px" onclick="closeAll();del('parties','${id}')">Party bin mein bhejein</button>`);
+}
+function tx(pid,k){
+  form(k==='u'?'Udhaar / Bill':'Wasooli / Payment',[{k:'a',l:'Rakam (Rs)',t:'number',req:1},...(k==='w'?[{k:'m',l:'Mode',o:[['cash','Cash'],['bank','Bank']]}]:[]),{k:'nt',l:'Tafseel'},{k:'d',l:'Tareekh',t:'date',v:td()}],o=>{
+    const b=B(),p=b.parties.find(x=>x.id===pid),id=uid();
+    p.tx.unshift({id,k,a:o.a,nt:o.nt,d:o.d});
+    if(k==='w')b.cash.unshift({id:uid(),t:'in',a:o.a,m:o.m,nt:'Wasooli: '+p.n,d:o.d,ref:id});
+  });
+}
+function delTx(pid,tid){
+  if(!confirm('Entry delete karni hai?'))return;
+  const b=B(),p=b.parties.find(x=>x.id===pid);p.tx=p.tx.filter(t=>t.id!==tid);b.cash=b.cash.filter(c=>c.ref!==tid);
+  persist();closeAll();render();
+}
+function printStmt(pid){
+  const b=B(),p=b.parties.find(x=>x.id===pid),bl=pBal(p);
+  printDoc(`<h3 style="margin:0">${esc(b.name)}</h3><div class="m">Statement: ${esc(p.n)} · ${td()}</div><hr>
+  ${p.tx.map(t=>`<div class="r"><div>${t.k==='u'?'Udhaar':'Wasooli'} <span class="m">${t.d} ${esc(t.nt)}</span></div><b>${rs(t.a)}</b></div>`).join('')}
+  <hr><h3>${bl>=0?'Baqi (lena hai)':'Dena hai'}: ${rs(Math.abs(bl))}</h3>`);
+}
+function vParty(b){
+  const t=ctab.party||'c',L=b.parties.filter(p=>t==='all'||p.ty===t);
+  return `${tb('party',t,[['c','Customers'],['s','Suppliers'],['all','All']])}
+  <div class="c gr"><div class="st">Lena hai<b class="grn">${rs(sum(b.parties,p=>Math.max(pBal(p),0)))}</b></div><div class="st">Dena hai<b class="red">${rs(sum(b.parties,p=>Math.max(-pBal(p),0)))}</b></div></div>
+  <div class="c">${L.map(p=>{const x=pBal(p);return `<div class="r" style="cursor:pointer" onclick="pd('${p.id}')"><div><b>${esc(p.n)}</b><div class="m">${p.ty==='s'?'Supplier':'Customer'}${p.ph?' · '+esc(p.ph):''}</div></div>
+  <div style="text-align:right"><b class="${x>0?'grn':x<0?'red':''}">${rs(Math.abs(x))}</b><div class="m">${x>0?'Lena hai':x<0?'Dena hai':'Settled'}</div></div></div>`}).join('')||'<p class="m">Koi party nahi</p>'}</div>
+  <button class="w" onclick="addParty()">+ Naya Party / Customer</button>`;
+}
+
+/* ---------- cash ---------- */
+function addCash(t){form(t==='in'?'Cash In':'Cash Out',[{k:'a',l:'Rakam (Rs)',t:'number',req:1},{k:'m',l:'Mode',o:[['cash','Cash'],['bank','Bank']]},{k:'nt',l:'Tafseel'},{k:'d',l:'Tareekh',t:'date',v:td()}],o=>B().cash.unshift({id:uid(),t,a:o.a,m:o.m,nt:o.nt,d:o.d}))}
+function vCash(b){
+  return `<div class="c gr"><div class="st">Cash in Hand<b>${rs(cBal(b,'cash'))}</b></div><div class="st">Bank Balance<b>${rs(cBal(b,'bank'))}</b></div></div>
+  <div class="gr" style="margin-bottom:12px"><button class="g" onclick="addCash('in')">+ Cash In</button><button onclick="addCash('out')">- Cash Out</button></div>
+  <div class="c">${b.cash.map(c=>`<div class="r"><div><b class="${c.t==='in'?'grn':'red'}">${c.t==='in'?'+':'-'} ${rs(c.a)}</b><div class="m">${c.d} · ${c.m==='bank'?'Bank':'Cash'} · ${esc(c.nt)}</div></div>
+  ${c.ref?'<span class="m">auto</span>':`<button class="o s" onclick="del('cash','${c.id}')">🗑</button>`}</div>`).join('')||'<p class="m">Abhi koi cash entry nahi</p>'}</div>`;
+}
+
+/* ---------- stock ---------- */
+function addItem(){form('Naya Item',[{k:'n',l:'Item ka naam',req:1},{k:'q',l:'Opening Stock (qty)',t:'number',v:0},{k:'pr',l:'Purchase / Cost Rate (Rs)',t:'number',v:0},{k:'r',l:'Sale Rate (Rs)',t:'number',v:0},{k:'low',l:'Low stock alert (qty)',t:'number',v:5}],o=>{
+  const b=B(),id=uid();b.stock.unshift({id,n:o.n,q:o.q,pr:o.pr,r:o.r,low:o.low});
+  if(o.q)b.mv.unshift({id:uid(),sid:id,n:o.n,dir:1,q:o.q,nt:'Opening stock',d:td()});
+})}
+function mv(id,dir){
+  const i=B().stock.find(x=>x.id===id);
+  form(dir>0?'Stock IN':'Stock OUT',[{k:'q',l:'Quantity',t:'number',req:1},...(dir>0?[{k:'pr',l:'Purchase rate (Rs)',t:'number',v:i.pr}]:[]),{k:'nt',l:'Note (supplier / reason)'},{k:'d',l:'Tareekh',t:'date',v:td()}],o=>{
+    const b=B(),s=b.stock.find(x=>x.id===id),q=dir>0?o.q:Math.min(o.q,s.q);if(dir<0&&o.q>s.q)alert('Stock kam hai, sirf '+s.q+' nikala gaya');
+    s.q+=dir*q;if(dir>0&&o.pr)s.pr=o.pr;
+    b.mv.unshift({id:uid(),sid:id,n:s.n,dir,q,nt:o.nt,d:o.d});
+  });
+}
+function mvReport(dir){const L=B().mv.filter(m=>m.dir===dir);printDoc(`<h3>Stock ${dir>0?'IN':'OUT'} Report</h3>${L.map(m=>`<div class="r"><div><b>${esc(m.n)}</b><div class="m">${m.d} ${esc(m.nt)}</div></div><b>${m.q}</b></div>`).join('')||'<p class="m">Koi entry nahi</p>'}`)}
+function vStock(b){
+  const t=ctab.stock||'all',L=b.stock.filter(i=>t==='all'||i.q<=i.low);
+  return `${tb('stock',t,[['all','All Items'],['low','Low Stock']])}
+  <div class="c gr"><div class="st">Total Items<b>${b.stock.length}</b></div><div class="st">Stock Value (cost)<b>${rs(sum(b.stock,i=>i.q*i.pr))}</b></div></div>
+  <div class="gr" style="margin-bottom:12px"><button class="g" onclick="mvReport(1)">Stock IN Report</button><button class="o" onclick="mvReport(-1)">Stock OUT Report</button></div>
+  <div class="c">${L.map(i=>`<div class="r"><div><b>${esc(i.n)}</b><div class="${i.q<=i.low?'red':'m'}">Qty ${i.q}${i.q<=i.low?' · Low':''} · Cost ${rs(i.pr)} · Sale ${rs(i.r)}</div></div>
+  <div style="display:flex;gap:5px"><button class="g s" onclick="mv('${i.id}',1)">+</button><button class="s" onclick="mv('${i.id}',-1)">-</button><button class="o s" onclick="del('stock','${i.id}')">🗑</button></div></div>`).join('')||'<p class="m">Koi item nahi</p>'}</div>
+  <button class="w" onclick="addItem()">+ Naya Item</button>`;
+}
+
+/* ---------- bills ---------- */
+function newBill(cnt){closeAll();BL={cnt,pid:'',items:[{sid:'',q:1}],disc:0,paid:null,d:td(),m:'cash'};drawBill()}
+function drawBill(){
+  const b=B(),c=BL;
+  const lines=c.items.map((it,k)=>`<div class="gr" style="grid-template-columns:2fr 1fr auto;gap:6px"><select onchange="BL.items[${k}].sid=this.value;drawBill()"><option value="">-- Item --</option>${b.stock.map(i=>`<option value="${i.id}" ${i.id===it.sid?'selected':''}>${esc(i.n)} (${i.q}) ${rs(i.r)}</option>`).join('')}</select>
+  <input type="number" min="1" value="${it.q}" onchange="BL.items[${k}].q=+this.value||1;drawBill()"><button class="o s" onclick="BL.items.splice(${k},1);drawBill()">✕</button></div>`).join('');
+  const sub=sum(c.items,i=>{const s=b.stock.find(x=>x.id===i.sid);return s?i.q*s.r:0});
+  const total=Math.max(0,sub-(+c.disc||0));
+  const paid=c.cnt?total:(c.paid==null?total:+c.paid);
+  const pOpts=b.parties.filter(p=>p.ty==='c').map(p=>`<option value="${p.id}" ${p.id===c.pid?'selected':''}>${esc(p.n)}</option>`).join('');
+  sheetSet(`<h3>${c.cnt?'Counter Sale':'Naya Bill'}</h3>
+  ${c.cnt?'':`<label class="m">Customer</label><select onchange="BL.pid=this.value;drawBill()"><option value="">-- Counter / Walk-in --</option>${pOpts}</select>`}
+  <label class="m">Items</label>${lines}<button class="o s" onclick="BL.items.push({sid:'',q:1});drawBill()">+ Item</button>
+  <div class="gr" style="margin-top:10px"><div><label class="m">Discount (Rs)</label><input type="number" value="${c.disc}" onchange="BL.disc=+this.value||0;drawBill()"></div><div><label class="m">Date</label><input type="date" value="${c.d}" onchange="BL.d=this.value"></div></div>
+  <div class="c" style="margin-top:8px"><div class="r"><span>Subtotal</span><b>${rs(sub)}</b></div><div class="r"><span>Total</span><b>${rs(total)}</b></div></div>
+  ${c.cnt?'':`<div class="gr"><div><label class="m">Paid (Rs)</label><input type="number" value="${paid}" onchange="BL.paid=+this.value;drawBill()"></div><div><label class="m">Mode</label><select onchange="BL.m=this.value"><option value="cash" ${c.m==='cash'?'selected':''}>Cash</option><option value="bank" ${c.m==='bank'?'selected':''}>Bank</option></select></div></div>
+  <div class="m">Baqi ${rs(total-paid)} customer ke khate mein jayega</div>`}
+  <button class="w" style="margin-top:10px" onclick="saveBill()">Bill Save Karein</button><button class="o w" style="margin-top:8px" onclick="closeAll()">Cancel</button>`);
+}
+function saveBill(){
+  const b=B(),c=BL;
+  const items=c.items.filter(i=>i.sid&&i.q>0).map(i=>{const s=b.stock.find(x=>x.id===i.sid);return s?{sid:s.id,n:s.n,q:i.q,r:s.r}:null}).filter(Boolean);
+  if(!items.length)return alert('Kam se kam ek item select karein');
+  const bad=items.find(i=>b.stock.find(x=>x.id===i.sid).q<i.q);
+  if(bad)return alert(bad.n+' ka stock kam hai');
+  const sub=sum(items,i=>i.q*i.r),total=Math.max(0,sub-(+c.disc||0));
+  const paid=c.cnt?total:(c.paid==null?total:Math.min(Math.max(+c.paid||0,0),total));
+  const p=b.parties.find(x=>x.id===c.pid);
+  if(!c.cnt&&total-paid>0&&!p)return alert('Udhaar ke liye customer select karein');
+  const id=uid(),no=Math.max(0,...b.bills.map(x=>x.no))+1,nt='Bill #'+no;
+  items.forEach(i=>{b.stock.find(x=>x.id===i.sid).q-=i.q;b.mv.unshift({id:uid(),sid:i.sid,n:i.n,dir:-1,q:i.q,nt,d:c.d})});
+  if(p&&total-paid>0)p.tx.unshift({id:uid(),k:'u',a:total-paid,nt,d:c.d,ref:id});
+  if(paid>0)b.cash.unshift({id:uid(),t:'in',a:paid,m:c.m||'cash',nt,d:c.d,ref:id});
+  b.bills.unshift({id,no,d:c.d,pid:p?p.id:'',pn:p?p.n:'Counter Sale',items,disc:+c.disc||0,total,paid,cnt:!!c.cnt});
+  BL=null;persist();closeAll();render();
+}
+function invHTML(b,x){return `<div style="text-align:center"><h2 style="margin:0">${esc(b.name)}</h2><div class="m">${esc(b.phone)} ${esc(b.addr)}</div></div><hr>
+  <div class="r"><div><b>Bill #${x.no}</b><div class="m">${x.d}</div></div><b>${esc(x.pn)}</b></div>
+  <table style="width:100%;font-size:14px;border-collapse:collapse"><tr class="m"><td>Item</td><td>Qty x Rate</td><td align="right">Amount</td></tr>
+  ${x.items.map(i=>`<tr><td>${esc(i.n)}</td><td>${i.q} x ${i.r}</td><td align="right">${rs(i.q*i.r)}</td></tr>`).join('')}</table><hr>
+  <div class="r"><span>Discount</span><b>${rs(x.disc)}</b></div><div class="r"><span>Total</span><b>${rs(x.total)}</b></div>
+  <div class="r"><span>Paid</span><b>${rs(x.paid)}</b></div><div class="r"><span>Baqi</span><b class="red">${rs(x.total-x.paid)}</b></div>
+  <p class="m" style="text-align:center">Shukriya! Dobara tashreef laiye</p>`}
+function billView(id){const b=B(),x=b.bills.find(y=>y.id===id);printDoc(invHTML(b,x),`<div class="noprint" style="margin-top:10px"><button class="o w" onclick="delBill('${id}')">🗑 Bill delete karein</button></div>`)}
+function delBill(id){
+  if(!confirm('Bill delete karein? Stock wapis ho jayega aur khata/cash entries bhi hat jayenge.'))return;
+  const b=B(),x=b.bills.find(y=>y.id===id);
+  x.items.forEach(i=>{const s=b.stock.find(y=>y.id===i.sid);if(s)s.q+=i.q});
+  b.cash=b.cash.filter(c=>c.ref!==id);b.parties.forEach(p=>p.tx=p.tx.filter(t=>t.ref!==id));
+  b.bills=b.bills.filter(y=>y.id!==id);b.mv=b.mv.filter(m=>m.nt!=='Bill #'+x.no);
+  persist();closeAll();render();
+}
+function vBills(b){
+  const t=ctab.bill||'b',L=b.bills.filter(x=>t==='b'?!x.cnt:x.cnt);
+  return `${tb('bill',t,[['b','Bills'],['c','Counter Sale']])}
+  <div class="c"><span class="m">Total sale (${t==='b'?'Bills':'Counter'})</span><h2 style="margin:4px 0">${rs(sum(L,x=>x.total))}</h2></div>
+  <div class="gr" style="margin-bottom:12px"><button onclick="newBill(false)">+ Naya Bill</button><button class="o" onclick="newBill(true)">+ Counter Sale</button></div>
+  <div class="c">${L.map(x=>{const bal=x.total-x.paid;return `<div class="r" style="cursor:pointer" onclick="billView('${x.id}')"><div><b>#${x.no} · ${esc(x.pn)}</b><div class="m">${x.d}</div></div>
+  <div style="text-align:right"><b>${rs(x.total)}</b><div class="m ${bal>0?'red':'grn'}">${bal>0?'Baqi '+rs(bal):'Paid'}</div></div></div>`}).join('')||'<p class="m">Koi bill nahi</p>'}</div>`;
+}
+
+/* ---------- staff & expense ---------- */
+function addStaff(){form('Naya Staff',[{k:'n',l:'Naam',req:1},{k:'role',l:'Kaam / Role'},{k:'sal',l:'Monthly Salary (Rs)',t:'number',v:0}],o=>B().staff.unshift({id:uid(),n:o.n,role:o.role,sal:o.sal}))}
+function saveExp(o){const b=B(),id=uid();b.exp.unshift({id,cat:o.cat,t:o.t,a:o.a,d:o.d,m:o.m});if(o.m!=='none')b.cash.unshift({id:uid(),t:'out',a:o.a,m:o.m,nt:'Expense: '+o.t,d:o.d,ref:id})}
+function paySal(id){const s=B().staff.find(x=>x.id===id);form('Salary: '+s.n,[{k:'a',l:'Rakam (Rs)',t:'number',v:s.sal,req:1},{k:'m',l:'Payment',o:[['cash','Cash'],['bank','Bank'],['none','Cash book se bahar']]},{k:'d',l:'Tareekh',t:'date',v:td()}],o=>saveExp({cat:'Salary',t:'Salary: '+s.n,a:o.a,m:o.m,d:o.d}))}
+function vStaff(b){return `<div class="c">${b.staff.map(s=>`<div class="r"><div><b>${esc(s.n)}</b><div class="m">${esc(s.role)} · Salary ${rs(s.sal)}</div></div>
+  <div style="display:flex;gap:5px"><button class="g s" onclick="paySal('${s.id}')">Pay</button><button class="o s" onclick="del('staff','${s.id}')">🗑</button></div></div>`).join('')||'<p class="m">Koi staff nahi</p>'}</div>
+  <button class="w" onclick="addStaff()">+ Naya Staff</button>`}
+function addExp(){form('Naya Expense',[{k:'cat',l:'Expense account (e.g. Bijli, Kiraya, Chai)',req:1},{k:'t',l:'Tafseel',req:1},{k:'a',l:'Rakam (Rs)',t:'number',req:1},{k:'m',l:'Payment',o:[['cash','Cash'],['bank','Bank'],['none','Cash book se bahar']]},{k:'d',l:'Tareekh',t:'date',v:td()}],o=>saveExp(o))}
+function delExp(id){if(!confirm('Expense delete karein?'))return;const b=B();b.exp=b.exp.filter(e=>e.id!==id);b.cash=b.cash.filter(c=>c.ref!==id);persist();closeAll();render()}
+function vExp(b){
+  const cats={};b.exp.forEach(e=>cats[e.cat]=(cats[e.cat]||0)+e.a);
+  return `<div class="c"><span class="m">Total Expense</span><h2 class="red" style="margin:4px 0">${rs(sum(b.exp,e=>e.a))}</h2></div>
+  <div class="c"><b>Expense Accounts</b>${Object.entries(cats).map(([c,v])=>`<div class="r"><span>${esc(c)}</span><b>${rs(v)}</b></div>`).join('')||'<p class="m">Naya expense add karein, account khud ban jayega</p>'}</div>
+  <div class="c"><b>Entries</b>${b.exp.map(e=>`<div class="r"><div><b>${esc(e.t)}</b><div class="m">${e.d} · ${esc(e.cat)} · ${e.m==='none'?'Cash book se bahar':e.m}</div></div>
+  <div><b class="red">${rs(e.a)}</b> <button class="o s" onclick="delExp('${e.id}')">🗑</button></div></div>`).join('')||'<p class="m">Koi expense nahi</p>'}</div>
+  <button class="w" onclick="addExp()">+ Naya Expense</button>`;
+}
+
+/* ---------- dashboard & home ---------- */
+function vDash(b){
+  const inM=x=>per==='all'||x.d.slice(0,7)===per;
+  const bills=b.bills.filter(inM);
+  const inc=sum(bills,x=>x.total)+sum(b.cash.filter(c=>c.t==='in'&&!c.ref&&inM(c)),c=>c.a);
+  const exp=sum(b.exp.filter(inM),e=>e.a);
+  const rec=sum(b.parties,p=>Math.max(pBal(p),0)),pay=sum(b.parties,p=>Math.max(-pBal(p),0));
+  const cnt={};bills.forEach(x=>x.items.forEach(i=>cnt[i.n]=(cnt[i.n]||0)+i.q));
+  const best=Object.entries(cnt).sort((a,c)=>c[1]-a[1]).slice(0,5);
+  const ms=[...Array(6)].map((_,k)=>{const d=new Date();d.setMonth(d.getMonth()-5+k);return d.toISOString().slice(0,7)});
+  const mi=ms.map(m=>sum(b.bills.filter(x=>x.d.startsWith(m)),x=>x.total)+sum(b.cash.filter(c=>c.t==='in'&&!c.ref&&c.d.startsWith(m)),c=>c.a));
+  const me=ms.map(m=>sum(b.exp.filter(e=>e.d.startsWith(m)),e=>e.a));
+  const mx=Math.max(1,...mi,...me);
+  const bars=ms.map((m,k)=>`<rect x="${12+k*54}" y="${110-mi[k]/mx*100}" width="18" height="${mi[k]/mx*100}" fill="#2e9e4f"/><rect x="${32+k*54}" y="${110-me[k]/mx*100}" width="18" height="${me[k]/mx*100}" fill="#e8452c"/><text x="${12+k*54}" y="128" font-size="11">${m.slice(5)}</text>`).join('');
+  const months=[...Array(12)].map((_,k)=>{const d=new Date();d.setMonth(d.getMonth()-k);return d.toISOString().slice(0,7)});
+  return `<div class="c r"><b>📊 Dashboard</b><select style="width:auto;margin:0" onchange="per=this.value;render()"><option value="all">Lifetime</option>${months.map(m=>`<option ${m===per?'selected':''}>${m}</option>`).join('')}</select></div>
+  <div class="gr" style="margin-bottom:12px"><div class="st">Income<b class="grn">${rs(inc)}</b></div><div class="st">Expense<b class="red">${rs(exp)}</b></div></div>
+  <div class="c"><div class="r"><b>Profit</b><b class="${inc-exp>=0?'grn':'red'}">${rs(inc-exp)}</b></div><div class="m">Profit = Income - Expense</div>
+  <svg viewBox="0 0 340 135" width="100%">${bars}</svg><div class="m">Green: income · Red: expense (pichle 6 mahine)</div></div>
+  <div class="gr" style="margin-bottom:12px"><div class="st">Receivables<b class="grn">${rs(rec)}</b></div><div class="st">Payables<b class="red">${rs(pay)}</b></div></div>
+  <div class="c"><b>💵 Cash Flow</b><div class="gr" style="margin-top:8px"><div class="st">Cash in Hand<b>${rs(cBal(b,'cash'))}</b></div><div class="st">Bank<b>${rs(cBal(b,'bank'))}</b></div></div></div>
+  <div class="c"><b>📦 Stock</b><div class="gr" style="margin-top:8px"><div class="st">Available Items<b>${b.stock.filter(i=>i.q>0).length}</b></div><div class="st">Stock Value<b>${rs(sum(b.stock,i=>i.q*i.pr))}</b></div></div></div>
+  <div class="c"><b>🏆 Best Seller</b>${best.map(([n,q])=>`<div class="r"><span>${esc(n)}</span><b>${q} qty</b></div>`).join('')||'<p class="m">Abhi koi sale nahi</p>'}</div>`;
+}
+function vHome(b){
+  const t=(j,i,l)=>`<div class="tile" onclick="${j}"><i>${i}</i>${l}</div>`;
+  return `<div class="c"><b style="font-size:18px">${esc(b.name)}</b><div class="m">${esc(b.phone)}</div>
+  <div style="margin-top:8px"><button class="o s" onclick="go('dash')">📊 View Dashboard</button></div></div>
+  <h4 class="m" style="margin:4px 0">KHATA</h4><div class="c"><div class="gr3">${t("go('party')",'👥','Party')}${t("go('cash')",'💵','Cash')}${t("go('stock')",'📦','Stock')}${t("go('bills')",'🧾','Bills')}${t("go('staff')",'🪪','Staff')}${t("go('exp')",'💸','Expense')}</div></div>
+  <h4 class="m" style="margin:4px 0">MORE</h4><div class="c"><div class="gr3">${t('bizCard()','🪪','Business Card')}${t('binSheet()','🗑','Recycle Bin')}${t('calcSheet()','🧮','Calculator')}${t('backupSheet()','☁','Backup')}${t('settings()','⚙','Settings')}${t('about()','ℹ','About')}</div></div>`;
+}
+
+/* ---------- more sheets ---------- */
+function bizCard(){const b=B();printDoc(`<div style="border:2px solid #e8452c;border-radius:14px;padding:18px;text-align:center"><h2 style="margin:0">${esc(b.name)}</h2><div>${esc(b.phone)}</div><div class="m">${esc(b.addr)}</div></div>`)}
+function binSheet(){
+  const bb=B();
+  openSheet(`<h3>Recycle Bin</h3>${bb.bin.map((x,k)=>`<div class="r"><div><b>${esc(x.item.n||x.item.nt||x.item.t||'Entry')}</b><div class="m">${x.kind} · ${x.at}</div></div>
+  <div style="display:flex;gap:5px"><button class="s" onclick="restoreBin(${k})">Restore</button><button class="o s" onclick="purgeBin(${k})">✕</button></div></div>`).join('')||'<p class="m">Bin khali hai</p>'}`);
+}
+function restoreBin(k){const b=B(),x=b.bin.splice(k,1)[0];b[x.kind].unshift(x.item);persist();closeAll();render()}
+function purgeBin(k){const b=B();b.bin.splice(k,1);persist();closeAll();binSheet()}
+function calcSheet(){openSheet(`<h3>Calculator</h3><input id="cv" style="font-size:24px;text-align:right">
+  <div class="gr3">${['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+'].map(k=>`<button class="o" onclick="ck('${k}')">${k}</button>`).join('')}</div>
+  <button class="w" style="margin-top:8px" onclick="$('#cv').value=''">C</button>`)}
+function ck(k){const v=$('#cv');if(k==='='){try{if(v.value.trim()&&/^[0-9+\-*/.() ]*$/.test(v.value))v.value=String(Function('return ('+v.value+')')())}catch(e){v.value='Error'}}else v.value+=k}
+function backupSheet(){openSheet(`<h3>Backup / Restore</h3><p class="m">Ye text copy karke WhatsApp ya Drive mein save karein.</p>
+  <textarea id="bk" rows="5" readonly>${esc(JSON.stringify(S))}</textarea>
+  <button class="w" onclick="navigator.clipboard?.writeText($('#bk').value).then(()=>alert('Copy ho gaya'))">Copy Backup</button>
+  <h4>Restore</h4><textarea id="rs" rows="4" placeholder="Backup text yahan paste karein"></textarea>
+  <button class="o w" onclick="restore()">Restore karein</button>`)}
+function restore(){
+  try{const n=JSON.parse($('#rs').value);if(!n.biz)throw 0;if(!confirm('Mojooda data replace ho jayega. Theek hai?'))return;S=n;S.cur=S.biz[0].id;persist();closeAll();render()}
+  catch(e){alert('Ghalat backup text')}
+}
+function bizSheet(){
+  openSheet(`<h3>Business chunen</h3>${S.biz.map(x=>`<div class="r" style="cursor:pointer" onclick="S.cur='${x.id}';persist();closeAll();render()"><b>${esc(x.name)}</b>
+  <div>${x.id===S.cur?'<span class="grn">✓</span> ':''}${S.biz.length>1?`<button class="o s" onclick="event.stopPropagation();delBiz('${x.id}')">🗑</button>`:''}</div></div>`).join('')}
+  <button class="w" style="margin-top:12px" onclick="addBiz()">+ Naya Business</button>`);
+}
+function addBiz(){form('Naya Business',[{k:'n',l:'Business ka naam',req:1}],o=>{const nb=mkBiz(o.n);S.biz.push(nb);S.cur=nb.id})}
+function delBiz(id){if(!confirm('Ye business aur iska sara data delete ho jayega?'))return;S.biz=S.biz.filter(x=>x.id!==id);S.cur=S.biz[0].id;persist();closeAll();render()}
+function editBiz(){const b=B();form('Business info',[{k:'n',l:'Business ka naam',req:1,v:b.name},{k:'ph',l:'Phone',t:'tel',v:b.phone},{k:'addr',l:'Address',v:b.addr}],o=>Object.assign(b,{name:o.n,phone:o.ph,addr:o.addr}))}
+function setPin(){form('PIN lock (4 digits). Khali chhodne se PIN hat jayega',[{k:'p',l:'PIN',t:'password'}],o=>{if(o.p&&!/^\d{4}$/.test(o.p)){alert('4 digits likhein');return}S.pin=o.p||''})}
+function settings(){openSheet(`<h3>Settings</h3>
+  <button class="o w" onclick="closeAll();editBiz()">Business info badlein</button>
+  <button class="o w" style="margin-top:8px" onclick="closeAll();setPin()">${S.pin?'PIN badlein / hatayein':'PIN lock lagayein'}</button>
+  <button class="o w" style="margin-top:8px" onclick="closeAll();bizSheet()">Business switch / add</button>
+  <button class="o w" style="margin-top:8px" onclick="closeAll();backupSheet()">Backup / Restore</button>
+  <button class="o w" style="margin-top:8px" onclick="closeAll();about()">About</button>
+  <button class="o w" style="margin-top:8px" onclick="cloudLogout()">Cloud se logout</button>
+  ${S.pin?'<button class="w" style="margin-top:8px" onclick="unlocked=false;closeAll();render()">PIN lock</button>':''}`)}
+function about(){openSheet(`<h3>Easy Khata</h3><p>Version 2.0. Sara data is device ke browser mein save hota hai. Backup ke liye Settings > Backup use karein.</p>`)}
+
+/* ---------- main render ---------- */
+const VIEWS={home:vHome,dash:vDash,party:vParty,cash:vCash,stock:vStock,bills:vBills,staff:vStaff,exp:vExp};
+const NAV=[['home','🏠','Home'],['party','👥','Khata'],['cash','💵','Cash'],['stock','📦','Stock'],['bills','🧾','Bills']];
+function render(){
+  if(BOOTING){$('#hd').innerHTML='<span class="t">Easy Khata</span>';$('#nav').innerHTML='';$('#app').innerHTML='<div class="c"><p class="m">Loading...</p></div>';return}
+  if(!CLOUD_USER){loginView();return}
+  if(!unlocked){
+    $('#hd').innerHTML='<span class="t">Easy Khata</span>';$('#nav').innerHTML='';
+    $('#app').innerHTML=`<div class="c" style="margin-top:40px;text-align:center"><h2>🔐 PIN darj karein</h2>
+    <input id="pin" type="password" inputmode="numeric" maxlength="4" style="text-align:center;font-size:24px">
+    <button class="w" onclick="if($('#pin').value===S.pin){unlocked=true;render()}else alert('Ghalat PIN')">Login</button></div>`;
+    return;
+  }
+  const b=B();
+  $('#hd').innerHTML=`<span class="t" onclick="bizSheet()">${esc(b.name)} ▾</span><button onclick="settings()">⚙</button>`;
+  const back=tab!=='home'?`<button class="o s" style="margin-bottom:10px" onclick="go('home')">← Home</button>`:'';
+  $('#app').innerHTML=back+VIEWS[tab](b);
+  $('#nav').innerHTML=NAV.map(([k,i,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${i}<br>${l}</button>`).join('');
+}
+function go(t){tab=t;closeAll();render();window.scrollTo(0,0)}
+function loginView(){
+  $('#hd').innerHTML='<span class="t">Easy Khata</span>';$('#nav').innerHTML='';
+  $('#app').innerHTML=`<div class="c" style="margin-top:30px"><h2>🔐 Login</h2><p class="m">Email par 6 digit ka code bheja jayega</p>
+  <label class="m">Email</label><input id="em" type="email" value="${esc(LOGIN_EMAIL)}" placeholder="aap@gmail.com">
+  <button class="w" onclick="sendCode()">Code bhejein</button>
+  <div ${LOGIN_SENT?'':'hidden'} style="margin-top:12px"><label class="m">Code</label><input id="ec" inputmode="numeric">
+  <button class="w" onclick="verifyCode()">Login</button></div></div>`;
+}
+async function sendCode(){
+  LOGIN_EMAIL=$('#em').value.trim();
+  if(!LOGIN_EMAIL)return alert('Email likhein');
+  try{await Cloud.sendOtp(LOGIN_EMAIL);LOGIN_SENT=true;loginView();alert('Code email par bhej diya gaya')}
+  catch(e){alert('Code nahi bheja ja saka: '+e.message)}
+}
+async function verifyCode(){
+  try{
+    await Cloud.verifyOtp(LOGIN_EMAIL,$('#ec').value.trim());
+    const s=await Cloud.session();CLOUD_USER=s.user;
+    await pullCloud();unlocked=!S.pin;LOGIN_SENT=false;render();
+  }catch(e){alert('Login nahi hua: '+e.message)}
+}
+async function pullCloud(){
+  const c=await Cloud.load();
+  if(c&&c.biz&&c.biz.length)S=c;
+  else await Cloud.save(S);
+  if(!S.biz.find(b=>b.id===S.cur))S.cur=S.biz[0].id;
+  localStorage.setItem(K,JSON.stringify(S));
+}
+async function boot(){
+  try{const s=await Cloud.session();if(s){CLOUD_USER=s.user;await pullCloud()}}
+  catch(e){alert('Connection error: '+e.message)}
+  BOOTING=false;unlocked=!S.pin;render();
+}
+async function cloudLogout(){
+  if(!confirm('Logout karein? Aap ka data cloud par safe hai.'))return;
+  await Cloud.logout();CLOUD_USER=null;localStorage.removeItem(K);
+  S={pin:'',cur:null,biz:[mkBiz('Mera Karobar')]};S.cur=S.biz[0].id;
+  closeAll();LOGIN_SENT=false;render();
+}
+
+boot();
+</script>
+</body></html>
