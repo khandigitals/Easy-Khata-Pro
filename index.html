@@ -1,47 +1,66 @@
 <!DOCTYPE html>
 <html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Easy Khata</title>
 <style>
-:root{--r:#e8452c;--o:#f29a2e;--bg:#f4f4f6;--t:#2b1a0e;--g:#2e9e4f;--m:#8a8a8a}
+:root{--p1:#ff5a36;--p2:#ff8a3d;--ink:#1d1f2b;--mut:#7a7f8f;--bg:#f5f6fb;--card:#fff;--line:#eceef5;--ok:#16a34a;--bad:#e11d48}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--t);padding:64px 0 80px}
-header{position:fixed;top:0;left:0;right:0;height:56px;background:linear-gradient(90deg,var(--o),var(--r));color:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;z-index:5;font-weight:700}
-header .t{flex:1;font-size:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer}
-header button{background:#fff4;padding:6px 10px}
-main{padding:12px;max-width:640px;margin:auto}
-.c{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px #0001}
-.r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #eee}
-.r:last-child{border:0}
-.m{color:var(--m);font-size:13px}
-.red{color:var(--r);font-weight:700}
-.grn{color:var(--g);font-weight:700}
-button{background:var(--r);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;font-weight:600;cursor:pointer}
-button.o{background:#fff;color:var(--r);border:1px solid var(--r)}
-button.g{background:var(--g)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:72px 0 104px;-webkit-font-smoothing:antialiased}
+header{position:fixed;top:0;left:0;right:0;height:60px;background:linear-gradient(120deg,#ff5a36,#ff8a3d 60%,#ffb347);color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;z-index:5;box-shadow:0 10px 24px -14px #ff5a36cc;font-weight:700}
+header .t{flex:1;font-size:17px;letter-spacing:.2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer}
+header button{background:rgba(255,255,255,.22);color:#fff;padding:7px 11px;border-radius:12px;box-shadow:none}
+#langBtn{font-size:13px;min-width:48px}
+main{padding:14px;max-width:680px;margin:auto}
+.c{background:var(--card);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px #0a0a2a0d,0 10px 26px -16px #1d1f2b4d;border:1px solid var(--line)}
+.r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.r:last-child{border-bottom:0}
+.m{color:var(--mut);font-size:13px}
+.red{color:var(--bad);font-weight:700}
+.grn{color:var(--ok);font-weight:700}
+h2,h3,h4{letter-spacing:-.2px}
+button{background:linear-gradient(120deg,var(--p1),var(--p2));color:#fff;border:0;border-radius:14px;padding:12px 16px;font-size:15px;font-weight:650;cursor:pointer;box-shadow:0 8px 18px -10px #ff5a36aa;transition:transform .12s,box-shadow .2s;font-family:inherit}
+button:active{transform:scale(.97)}
+button.o{background:#fff;color:var(--p1);border:1.5px solid #ffd3c7;box-shadow:none}
+button.g{background:linear-gradient(120deg,#16a34a,#22c55e);box-shadow:0 8px 18px -10px #16a34aaa}
 button.w{width:100%}
-button.s{padding:5px 9px;font-size:13px}
-input,select,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;font-size:15px;margin:3px 0 10px;font-family:inherit;background:#fff}
-.gr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gr3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.st{background:#fff7f3;border-radius:12px;padding:12px}
-.st b{display:block;font-size:17px;margin-top:4px}
-.tabs{display:flex;background:#fff;border-radius:12px;padding:4px;margin-bottom:12px}
-.tabs button{flex:1;background:none;color:var(--m);padding:8px}
-.tabs button.on{background:var(--r);color:#fff}
-.tile{background:#fff;border:1px solid #fbd5c8;border-radius:16px;padding:14px 6px;text-align:center;font-weight:600;color:#5a2a10;cursor:pointer;font-size:14px}
-.tile i{display:block;font-style:normal;font-size:28px;margin-bottom:4px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;padding:6px 0;box-shadow:0 -2px 8px #0002;z-index:5}
-nav button{flex:1;background:none;color:var(--m);font-size:11px;padding:4px 0}
-nav button.on{color:var(--r)}
-.ov{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;justify-content:center;z-index:10}
-.sh{background:#fff;width:100%;max-width:640px;border-radius:18px 18px 0 0;padding:18px;max-height:90vh;overflow:auto}
-.sh h3{margin:0 0 10px}
-.sh table td{padding:5px 0}
+button.s{padding:7px 11px;font-size:13px;border-radius:11px}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;font-size:15px;margin:4px 0 12px;font-family:inherit;background:#fbfbfe;color:var(--ink);transition:border .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p1);box-shadow:0 0 0 4px #ff5a3622;background:#fff}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gr3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.st{background:linear-gradient(160deg,#fff,#fff6f2);border:1px solid #ffe3d8;border-radius:18px;padding:14px}
+.st b{display:block;font-size:18px;margin-top:6px;font-weight:750}
+.tabs{display:flex;background:#eceef5;border-radius:16px;padding:5px;margin-bottom:14px;gap:4px}
+.tabs button{flex:1;background:none;color:var(--mut);padding:9px;box-shadow:none;border-radius:12px;font-weight:600}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 4px 12px -6px #1d1f2b55}
+.tile{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 6px 14px;text-align:center;font-weight:650;color:var(--ink);cursor:pointer;font-size:13px;box-shadow:0 6px 16px -12px #1d1f2b55;transition:transform .15s}
+.tile:active{transform:scale(.96)}
+.tile i{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:0 auto 8px;border-radius:16px;font-size:24px;font-style:normal;background:linear-gradient(135deg,#fff1ec,#ffe0d3)}
+.tile:nth-child(3n+2) i{background:linear-gradient(135deg,#e6fbf8,#c9f5ee)}
+.tile:nth-child(3n) i{background:linear-gradient(135deg,#eef0ff,#dfe3ff)}
+.hero{background:linear-gradient(135deg,#ff5a36 0%,#ff8a3d 55%,#ffb347 100%);color:#fff;border-radius:24px;padding:20px;margin-bottom:14px;box-shadow:0 18px 34px -18px #ff5a36cc;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:#ffffff26}
+.hero-t{font-size:22px;font-weight:800;letter-spacing:-.3px}
+.hero-s{opacity:.92;font-size:14px;margin:4px 0 14px}
+.hero button.o{background:rgba(255,255,255,.22);color:#fff;border-color:transparent;box-shadow:none}
+nav{position:fixed;bottom:12px;left:12px;right:12px;margin:auto;max-width:656px;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);display:flex;padding:8px;border-radius:24px;box-shadow:0 14px 36px -12px #1d1f2b55;z-index:5;border:1px solid var(--line)}
+nav button{flex:1;background:none;color:var(--mut);font-size:11px;font-weight:600;padding:6px 0;box-shadow:none;border-radius:16px;transform:none}
+nav button.on{color:var(--p1);background:#fff1ec}
+.ov{position:fixed;inset:0;background:rgba(18,20,35,.45);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sh{background:#fff;width:100%;max-width:680px;border-radius:26px 26px 0 0;padding:14px 20px 26px;max-height:90vh;overflow:auto;box-shadow:0 -20px 50px -20px #0008;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sh h3{margin:0 0 12px;font-size:19px}
+.sh table td{padding:6px 0}
+.sh:before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
 @media print{body *{visibility:hidden}.sh,.sh *{visibility:visible}.sh{position:fixed;left:0;top:0;right:0;bottom:auto;max-height:none;border-radius:0;box-shadow:none}.noprint{display:none!important}.ov{background:none}}
+#toast{position:fixed;left:12px;right:12px;bottom:92px;background:#e11d48;color:#fff;padding:12px 14px;border-radius:14px;z-index:20;display:none;font-size:14px;box-shadow:0 12px 28px -12px #e11d48}
+#toast.show{display:block}
+.spin{width:40px;height:40px;border:4px solid #ffe3d8;border-top-color:#ff5a36;border-radius:50%;margin:0 auto 14px;animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 </style></head>
 <body>
 <header id="hd"></header>
 <main id="app"></main>
 <nav id="nav"></nav>
+<div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // Easy Khata: cloud sync aur phone OTP login
@@ -97,13 +116,21 @@ const Cloud = {
 };
 
 // Har change par 1.5 second baad cloud par save (baar baar request na jaye)
-let _syncTimer = null;
-function cloudSave(obj) {
+let _syncTimer=null,_pending=null;
+function markDirty(){try{localStorage.setItem('ek_dirty','1')}catch(e){}}
+function cloudSave(obj){
+  _pending=obj;markDirty();
   clearTimeout(_syncTimer);
-  _syncTimer = setTimeout(() => {
-    Cloud.save(obj).catch(e => console.warn('Sync nahi hua:', e.message));
-  }, 1500);
+  _syncTimer=setTimeout(flushSync,1500);
 }
+async function flushSync(){
+  clearTimeout(_syncTimer);_syncTimer=null;
+  if(!_pending)return;
+  const o=_pending;_pending=null;
+  try{await Cloud.save(o);try{localStorage.removeItem('ek_dirty')}catch(e){}}
+  catch(e){_pending=o;showError(friendly(e))}
+}
+window.addEventListener('pagehide',()=>{if(_pending)flushSync()});
 
 </script>
 <script>
@@ -123,111 +150,111 @@ const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const pBal=p=>sum(p.tx,t=>t.k==='u'?t.a:-t.a);
 const cBal=(b,m)=>sum(b.cash.filter(c=>c.m===m),c=>c.t==='in'?c.a:-c.a);
 let tab='home',unlocked=!S.pin,per='all',ctab={},BL=null;
-if(!S.biz.length){S.biz.push(mkBiz('Mera Karobar'))}
+if(!S.biz.length){S.biz.push(mkBiz('My Business / میرا کاروبار'))}
 if(!S.biz.find(b=>b.id===S.cur))S.cur=S.biz[0].id;
 
 /* ---------- sheets & forms ---------- */
 function openSheet(h){document.body.insertAdjacentHTML('beforeend',`<div class="ov" onclick="if(event.target===this)closeAll()"><div class="sh">${h}</div></div>`)}
 function sheetSet(h){const s=document.querySelector('.ov .sh');if(s)s.innerHTML=h;else openSheet(h)}
 function closeAll(){document.querySelectorAll('.ov').forEach(x=>x.remove())}
-function form(title,fields,cb){
+function form(title,fields,cb){if(needLogin())return;
   window._ff=fields;window._fcb=cb;
   openSheet(`<h3>${title}</h3>`+fields.map(f=>`<label class="m">${f.l}</label>`+(f.o?
     `<select id="f_${f.k}">${f.o.map(x=>`<option value="${x[0]}" ${f.v===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select>`:
     `<input id="f_${f.k}" type="${f.t||'text'}" value="${esc(f.v??'')}">`)).join('')+
-    `<button class="w" onclick="sub()">Save karein</button><button class="o w" style="margin-top:8px" onclick="closeAll()">Cancel</button>`);
+    `<button class="w" onclick="sub()">Save / محفوظ کریں</button><button class="o w" style="margin-top:8px" onclick="closeAll()">Cancel</button>`);
 }
 function sub(){
   const o={};let ok=true;
   window._ff.forEach(f=>{const el=$('#f_'+f.k);let v=el.value.trim();if(f.t==='number')v=parseFloat(v)||0;if(f.req&&!v){ok=false;el.style.borderColor='red'}o[f.k]=v});
-  if(!ok){alert('Zaroori fields bharein');return}
+  if(!ok){alert('Please fill required fields / ضروری خانے پُر کریں');return}
   window._fcb(o);persist();closeAll();render();
 }
 function printDoc(h,extra=''){closeAll();openSheet(`<div class="prn">${h}</div>${extra}<div class="gr noprint" style="margin-top:14px"><button onclick="window.print()">🖨 Print / PDF</button><button class="o" onclick="shareTxt(document.querySelector('.prn').innerText)">↗ Share</button></div>`)}
-function shareTxt(t){if(navigator.share)navigator.share({text:t}).catch(()=>{});else navigator.clipboard?.writeText(t).then(()=>alert('Copy ho gaya'))}
+function shareTxt(t){if(navigator.share)navigator.share({text:t}).catch(()=>{});else navigator.clipboard?.writeText(t).then(()=>alert('Copied / کاپی ہوگیا'))}
 function tb(page,cur,arr){return `<div class="tabs">${arr.map(([k,l])=>`<button class="${k===cur?'on':''}" onclick="ctab.${page}='${k}';render()">${l}</button>`).join('')}</div>`}
-function del(arr,id){
-  if(!confirm('Recycle Bin mein bhejein?'))return;
+function del(arr,id){if(needLogin())return;
+  if(!confirm('Move to Recycle Bin? / ری سائیکل بن میں بھیجیں؟'))return;
   const b=B();const it=b[arr].find(x=>x.id===id);
   if(it)b.bin.unshift({kind:arr,item:it,at:td()});
   b[arr]=b[arr].filter(x=>x.id!==id);persist();render();
 }
 
 /* ---------- parties ---------- */
-function addParty(){form('Naya Party',[{k:'n',l:'Naam',req:1},{k:'ph',l:'Phone',t:'tel'},{k:'ty',l:'Type',o:[['c','Customer'],['s','Supplier']]}],o=>B().parties.unshift({id:uid(),n:o.n,ph:o.ph,ty:o.ty,tx:[]}))}
-function editParty(id){const p=B().parties.find(x=>x.id===id);form('Party edit karein',[{k:'n',l:'Naam',req:1,v:p.n},{k:'ph',l:'Phone',t:'tel',v:p.ph},{k:'ty',l:'Type',o:[['c','Customer'],['s','Supplier']],v:p.ty}],o=>Object.assign(p,{n:o.n,ph:o.ph,ty:o.ty}))}
+function addParty(){form('New Party / نئی پارٹی',[{k:'n',l:'Naam',req:1},{k:'ph',l:'Phone',t:'tel'},{k:'ty',l:'Type',o:[['c','Customer'],['s','Supplier']]}],o=>B().parties.unshift({id:uid(),n:o.n,ph:o.ph,ty:o.ty,tx:[]}))}
+function editParty(id){const p=B().parties.find(x=>x.id===id);form('Edit party / پارٹی میں تبدیلی',[{k:'n',l:'Naam',req:1,v:p.n},{k:'ph',l:'Phone',t:'tel',v:p.ph},{k:'ty',l:'Type',o:[['c','Customer'],['s','Supplier']],v:p.ty}],o=>Object.assign(p,{n:o.n,ph:o.ph,ty:o.ty}))}
 function pd(id){
   const p=B().parties.find(x=>x.id===id),bl=pBal(p);
   openSheet(`<h3>${esc(p.n)} <span class="m">${p.ty==='s'?'Supplier':'Customer'}</span></h3><div class="m">${esc(p.ph)}</div>
-  <h2 class="${bl>0?'grn':bl<0?'red':''}">${bl>0?'Lena hai ':bl<0?'Dena hai ':'Settled '}${rs(Math.abs(bl))}</h2>
-  <div class="gr"><button onclick="tx('${id}','u')">Udhaar / Bill (+)</button><button class="g" onclick="tx('${id}','w')">Wasooli (-)</button></div>
+  <h2 class="${bl>0?'grn':bl<0?'red':''}">${bl>0?'Receivable / لینا ہے ':bl<0?'Payable / دینا ہے ':'Settled / حساب برابر '}${rs(Math.abs(bl))}</h2>
+  <div class="gr"><button onclick="tx('${id}','u')">Credit / Bill (+) / ادھار / بل (+)</button><button class="g" onclick="tx('${id}','w')">Recovery (-) / وصولی (-)</button></div>
   <div class="gr" style="margin-top:8px"><button class="o" onclick="printStmt('${id}')">🖨 Statement / PDF</button><button class="o" onclick="editParty('${id}')">✏ Edit</button></div>
-  <h4>Transactions</h4>${p.tx.map(t=>`<div class="r"><div><b>${t.k==='u'?'Udhaar':'Wasooli'}</b> <span class="m">${t.d}</span><div class="m">${esc(t.nt)}</div></div>
-  <div><b class="${t.k==='u'?'grn':'red'}">${rs(t.a)}</b> ${t.ref?'':`<button class="o s" onclick="delTx('${id}','${t.id}')">🗑</button>`}</div></div>`).join('')||'<p class="m">Koi entry nahi</p>'}
-  <button class="o w" style="margin-top:12px" onclick="closeAll();del('parties','${id}')">Party bin mein bhejein</button>`);
+  <h4>Transactions</h4>${p.tx.map(t=>`<div class="r"><div><b>${t.k==='u'?'Credit / ادھار':'Recovery / وصولی'}</b> <span class="m">${t.d}</span><div class="m">${esc(t.nt)}</div></div>
+  <div><b class="${t.k==='u'?'grn':'red'}">${rs(t.a)}</b> ${t.ref?'':`<button class="o s" onclick="delTx('${id}','${t.id}')">🗑</button>`}</div></div>`).join('')||'<p class="m">No entries / کوئی اندراج نہیں</p>'}
+  <button class="o w" style="margin-top:12px" onclick="closeAll();del('parties','${id}')">Move party to Recycle Bin / پارٹی ری سائیکل بن میں</button>`);
 }
 function tx(pid,k){
-  form(k==='u'?'Udhaar / Bill':'Wasooli / Payment',[{k:'a',l:'Rakam (Rs)',t:'number',req:1},...(k==='w'?[{k:'m',l:'Mode',o:[['cash','Cash'],['bank','Bank']]}]:[]),{k:'nt',l:'Tafseel'},{k:'d',l:'Tareekh',t:'date',v:td()}],o=>{
+  form(k==='u'?'Credit / Bill / ادھار / بل':'Recovery / Payment / وصولی / ادائیگی',[{k:'a',l:'Amount (Rs) / رقم',t:'number',req:1},...(k==='w'?[{k:'m',l:'Mode',o:[['cash','Cash'],['bank','Bank']]}]:[]),{k:'nt',l:'Details / تفصیل'},{k:'d',l:'Date / تاریخ',t:'date',v:td()}],o=>{
     const b=B(),p=b.parties.find(x=>x.id===pid),id=uid();
     p.tx.unshift({id,k,a:o.a,nt:o.nt,d:o.d});
-    if(k==='w')b.cash.unshift({id:uid(),t:'in',a:o.a,m:o.m,nt:'Wasooli: '+p.n,d:o.d,ref:id});
+    if(k==='w')b.cash.unshift({id:uid(),t:'in',a:o.a,m:o.m,nt:'Recovery / وصولی: '+p.n,d:o.d,ref:id});
   });
 }
-function delTx(pid,tid){
-  if(!confirm('Entry delete karni hai?'))return;
+function delTx(pid,tid){if(needLogin())return;
+  if(!confirm('Delete this entry? / یہ اندراج حذف کریں؟'))return;
   const b=B(),p=b.parties.find(x=>x.id===pid);p.tx=p.tx.filter(t=>t.id!==tid);b.cash=b.cash.filter(c=>c.ref!==tid);
   persist();closeAll();render();
 }
 function printStmt(pid){
   const b=B(),p=b.parties.find(x=>x.id===pid),bl=pBal(p);
   printDoc(`<h3 style="margin:0">${esc(b.name)}</h3><div class="m">Statement: ${esc(p.n)} · ${td()}</div><hr>
-  ${p.tx.map(t=>`<div class="r"><div>${t.k==='u'?'Udhaar':'Wasooli'} <span class="m">${t.d} ${esc(t.nt)}</span></div><b>${rs(t.a)}</b></div>`).join('')}
-  <hr><h3>${bl>=0?'Baqi (lena hai)':'Dena hai'}: ${rs(Math.abs(bl))}</h3>`);
+  ${p.tx.map(t=>`<div class="r"><div>${t.k==='u'?'Credit / ادھار':'Recovery / وصولی'} <span class="m">${t.d} ${esc(t.nt)}</span></div><b>${rs(t.a)}</b></div>`).join('')}
+  <hr><h3>${bl>=0?'Receivable / لینا ہے':'Payable / دینا ہے'}: ${rs(Math.abs(bl))}</h3>`);
 }
 function vParty(b){
   const t=ctab.party||'c',L=b.parties.filter(p=>t==='all'||p.ty===t);
   return `${tb('party',t,[['c','Customers'],['s','Suppliers'],['all','All']])}
-  <div class="c gr"><div class="st">Lena hai<b class="grn">${rs(sum(b.parties,p=>Math.max(pBal(p),0)))}</b></div><div class="st">Dena hai<b class="red">${rs(sum(b.parties,p=>Math.max(-pBal(p),0)))}</b></div></div>
+  <div class="c gr"><div class="st">Receivable / لینا ہے<b class="grn">${rs(sum(b.parties,p=>Math.max(pBal(p),0)))}</b></div><div class="st">Payable / دینا ہے<b class="red">${rs(sum(b.parties,p=>Math.max(-pBal(p),0)))}</b></div></div>
   <div class="c">${L.map(p=>{const x=pBal(p);return `<div class="r" style="cursor:pointer" onclick="pd('${p.id}')"><div><b>${esc(p.n)}</b><div class="m">${p.ty==='s'?'Supplier':'Customer'}${p.ph?' · '+esc(p.ph):''}</div></div>
-  <div style="text-align:right"><b class="${x>0?'grn':x<0?'red':''}">${rs(Math.abs(x))}</b><div class="m">${x>0?'Lena hai':x<0?'Dena hai':'Settled'}</div></div></div>`}).join('')||'<p class="m">Koi party nahi</p>'}</div>
-  <button class="w" onclick="addParty()">+ Naya Party / Customer</button>`;
+  <div style="text-align:right"><b class="${x>0?'grn':x<0?'red':''}">${rs(Math.abs(x))}</b><div class="m">${x>0?'Receivable / لینا ہے':x<0?'Payable / دینا ہے':'Settled / حساب برابر'}</div></div></div>`}).join('')||'<p class="m">No parties / کوئی پارٹی نہیں</p>'}</div>
+  <button class="w" onclick="addParty()">+ New Party / Customer / نئی پارٹی / کسٹمر</button>`;
 }
 
 /* ---------- cash ---------- */
-function addCash(t){form(t==='in'?'Cash In':'Cash Out',[{k:'a',l:'Rakam (Rs)',t:'number',req:1},{k:'m',l:'Mode',o:[['cash','Cash'],['bank','Bank']]},{k:'nt',l:'Tafseel'},{k:'d',l:'Tareekh',t:'date',v:td()}],o=>B().cash.unshift({id:uid(),t,a:o.a,m:o.m,nt:o.nt,d:o.d}))}
+function addCash(t){form(t==='in'?'Cash In':'Cash Out',[{k:'a',l:'Amount (Rs) / رقم',t:'number',req:1},{k:'m',l:'Mode',o:[['cash','Cash'],['bank','Bank']]},{k:'nt',l:'Details / تفصیل'},{k:'d',l:'Date / تاریخ',t:'date',v:td()}],o=>B().cash.unshift({id:uid(),t,a:o.a,m:o.m,nt:o.nt,d:o.d}))}
 function vCash(b){
   return `<div class="c gr"><div class="st">Cash in Hand<b>${rs(cBal(b,'cash'))}</b></div><div class="st">Bank Balance<b>${rs(cBal(b,'bank'))}</b></div></div>
   <div class="gr" style="margin-bottom:12px"><button class="g" onclick="addCash('in')">+ Cash In</button><button onclick="addCash('out')">- Cash Out</button></div>
   <div class="c">${b.cash.map(c=>`<div class="r"><div><b class="${c.t==='in'?'grn':'red'}">${c.t==='in'?'+':'-'} ${rs(c.a)}</b><div class="m">${c.d} · ${c.m==='bank'?'Bank':'Cash'} · ${esc(c.nt)}</div></div>
-  ${c.ref?'<span class="m">auto</span>':`<button class="o s" onclick="del('cash','${c.id}')">🗑</button>`}</div>`).join('')||'<p class="m">Abhi koi cash entry nahi</p>'}</div>`;
+  ${c.ref?'<span class="m">auto</span>':`<button class="o s" onclick="del('cash','${c.id}')">🗑</button>`}</div>`).join('')||'<p class="m">No cash entries yet / ابھی کوئی کیش اندراج نہیں</p>'}</div>`;
 }
 
 /* ---------- stock ---------- */
-function addItem(){form('Naya Item',[{k:'n',l:'Item ka naam',req:1},{k:'q',l:'Opening Stock (qty)',t:'number',v:0},{k:'pr',l:'Purchase / Cost Rate (Rs)',t:'number',v:0},{k:'r',l:'Sale Rate (Rs)',t:'number',v:0},{k:'low',l:'Low stock alert (qty)',t:'number',v:5}],o=>{
+function addItem(){form('New Item / نیا آئٹم',[{k:'n',l:'Item name / آئٹم کا نام',req:1},{k:'q',l:'Opening Stock (qty)',t:'number',v:0},{k:'pr',l:'Purchase / Cost Rate (Rs)',t:'number',v:0},{k:'r',l:'Sale Rate (Rs)',t:'number',v:0},{k:'low',l:'Low stock alert (qty)',t:'number',v:5}],o=>{
   const b=B(),id=uid();b.stock.unshift({id,n:o.n,q:o.q,pr:o.pr,r:o.r,low:o.low});
   if(o.q)b.mv.unshift({id:uid(),sid:id,n:o.n,dir:1,q:o.q,nt:'Opening stock',d:td()});
 })}
 function mv(id,dir){
   const i=B().stock.find(x=>x.id===id);
-  form(dir>0?'Stock IN':'Stock OUT',[{k:'q',l:'Quantity',t:'number',req:1},...(dir>0?[{k:'pr',l:'Purchase rate (Rs)',t:'number',v:i.pr}]:[]),{k:'nt',l:'Note (supplier / reason)'},{k:'d',l:'Tareekh',t:'date',v:td()}],o=>{
-    const b=B(),s=b.stock.find(x=>x.id===id),q=dir>0?o.q:Math.min(o.q,s.q);if(dir<0&&o.q>s.q)alert('Stock kam hai, sirf '+s.q+' nikala gaya');
+  form(dir>0?'Stock IN':'Stock OUT',[{k:'q',l:'Quantity',t:'number',req:1},...(dir>0?[{k:'pr',l:'Purchase rate (Rs)',t:'number',v:i.pr}]:[]),{k:'nt',l:'Note (supplier / reason)'},{k:'d',l:'Date / تاریخ',t:'date',v:td()}],o=>{
+    const b=B(),s=b.stock.find(x=>x.id===id),q=dir>0?o.q:Math.min(o.q,s.q);if(dir<0&&o.q>s.q)alert('Insufficient stock, only '+s.q+' removed / نکالا گیا');
     s.q+=dir*q;if(dir>0&&o.pr)s.pr=o.pr;
     b.mv.unshift({id:uid(),sid:id,n:s.n,dir,q,nt:o.nt,d:o.d});
   });
 }
-function mvReport(dir){const L=B().mv.filter(m=>m.dir===dir);printDoc(`<h3>Stock ${dir>0?'IN':'OUT'} Report</h3>${L.map(m=>`<div class="r"><div><b>${esc(m.n)}</b><div class="m">${m.d} ${esc(m.nt)}</div></div><b>${m.q}</b></div>`).join('')||'<p class="m">Koi entry nahi</p>'}`)}
+function mvReport(dir){const L=B().mv.filter(m=>m.dir===dir);printDoc(`<h3>Stock ${dir>0?'IN':'OUT'} Report</h3>${L.map(m=>`<div class="r"><div><b>${esc(m.n)}</b><div class="m">${m.d} ${esc(m.nt)}</div></div><b>${m.q}</b></div>`).join('')||'<p class="m">No entries / کوئی اندراج نہیں</p>'}`)}
 function vStock(b){
   const t=ctab.stock||'all',L=b.stock.filter(i=>t==='all'||i.q<=i.low);
   return `${tb('stock',t,[['all','All Items'],['low','Low Stock']])}
   <div class="c gr"><div class="st">Total Items<b>${b.stock.length}</b></div><div class="st">Stock Value (cost)<b>${rs(sum(b.stock,i=>i.q*i.pr))}</b></div></div>
   <div class="gr" style="margin-bottom:12px"><button class="g" onclick="mvReport(1)">Stock IN Report</button><button class="o" onclick="mvReport(-1)">Stock OUT Report</button></div>
   <div class="c">${L.map(i=>`<div class="r"><div><b>${esc(i.n)}</b><div class="${i.q<=i.low?'red':'m'}">Qty ${i.q}${i.q<=i.low?' · Low':''} · Cost ${rs(i.pr)} · Sale ${rs(i.r)}</div></div>
-  <div style="display:flex;gap:5px"><button class="g s" onclick="mv('${i.id}',1)">+</button><button class="s" onclick="mv('${i.id}',-1)">-</button><button class="o s" onclick="del('stock','${i.id}')">🗑</button></div></div>`).join('')||'<p class="m">Koi item nahi</p>'}</div>
-  <button class="w" onclick="addItem()">+ Naya Item</button>`;
+  <div style="display:flex;gap:5px"><button class="g s" onclick="mv('${i.id}',1)">+</button><button class="s" onclick="mv('${i.id}',-1)">-</button><button class="o s" onclick="del('stock','${i.id}')">🗑</button></div></div>`).join('')||'<p class="m">No items / کوئی آئٹم نہیں</p>'}</div>
+  <button class="w" onclick="addItem()">+ New Item / نیا آئٹم</button>`;
 }
 
 /* ---------- bills ---------- */
-function newBill(cnt){closeAll();BL={cnt,pid:'',items:[{sid:'',q:1}],disc:0,paid:null,d:td(),m:'cash'};drawBill()}
+function newBill(cnt){if(needLogin())return;closeAll();BL={cnt,pid:'',items:[{sid:'',q:1}],disc:0,paid:null,d:td(),m:'cash'};drawBill()}
 function drawBill(){
   const b=B(),c=BL;
   const lines=c.items.map((it,k)=>`<div class="gr" style="grid-template-columns:2fr 1fr auto;gap:6px"><select onchange="BL.items[${k}].sid=this.value;drawBill()"><option value="">-- Item --</option>${b.stock.map(i=>`<option value="${i.id}" ${i.id===it.sid?'selected':''}>${esc(i.n)} (${i.q}) ${rs(i.r)}</option>`).join('')}</select>
@@ -236,25 +263,25 @@ function drawBill(){
   const total=Math.max(0,sub-(+c.disc||0));
   const paid=c.cnt?total:(c.paid==null?total:+c.paid);
   const pOpts=b.parties.filter(p=>p.ty==='c').map(p=>`<option value="${p.id}" ${p.id===c.pid?'selected':''}>${esc(p.n)}</option>`).join('');
-  sheetSet(`<h3>${c.cnt?'Counter Sale':'Naya Bill'}</h3>
+  sheetSet(`<h3>${c.cnt?'Counter Sale':'New Bill / نیا بل'}</h3>
   ${c.cnt?'':`<label class="m">Customer</label><select onchange="BL.pid=this.value;drawBill()"><option value="">-- Counter / Walk-in --</option>${pOpts}</select>`}
   <label class="m">Items</label>${lines}<button class="o s" onclick="BL.items.push({sid:'',q:1});drawBill()">+ Item</button>
   <div class="gr" style="margin-top:10px"><div><label class="m">Discount (Rs)</label><input type="number" value="${c.disc}" onchange="BL.disc=+this.value||0;drawBill()"></div><div><label class="m">Date</label><input type="date" value="${c.d}" onchange="BL.d=this.value"></div></div>
   <div class="c" style="margin-top:8px"><div class="r"><span>Subtotal</span><b>${rs(sub)}</b></div><div class="r"><span>Total</span><b>${rs(total)}</b></div></div>
   ${c.cnt?'':`<div class="gr"><div><label class="m">Paid (Rs)</label><input type="number" value="${paid}" onchange="BL.paid=+this.value;drawBill()"></div><div><label class="m">Mode</label><select onchange="BL.m=this.value"><option value="cash" ${c.m==='cash'?'selected':''}>Cash</option><option value="bank" ${c.m==='bank'?'selected':''}>Bank</option></select></div></div>
-  <div class="m">Baqi ${rs(total-paid)} customer ke khate mein jayega</div>`}
-  <button class="w" style="margin-top:10px" onclick="saveBill()">Bill Save Karein</button><button class="o w" style="margin-top:8px" onclick="closeAll()">Cancel</button>`);
+  <div class="m">Balance / باقی ${rs(total-paid)} added to customer ledger / کسٹمر کے کھاتے میں شامل ہوگا</div>`}
+  <button class="w" style="margin-top:10px" onclick="saveBill()">Save Bill / بل محفوظ کریں</button><button class="o w" style="margin-top:8px" onclick="closeAll()">Cancel</button>`);
 }
 function saveBill(){
   const b=B(),c=BL;
   const items=c.items.filter(i=>i.sid&&i.q>0).map(i=>{const s=b.stock.find(x=>x.id===i.sid);return s?{sid:s.id,n:s.n,q:i.q,r:s.r}:null}).filter(Boolean);
-  if(!items.length)return alert('Kam se kam ek item select karein');
+  if(!items.length)return alert('Select at least one item / کم از کم ایک آئٹم منتخب کریں');
   const bad=items.find(i=>b.stock.find(x=>x.id===i.sid).q<i.q);
-  if(bad)return alert(bad.n+' ka stock kam hai');
+  if(bad)return alert(bad.n+' stock is insufficient / کا اسٹاک کم ہے');
   const sub=sum(items,i=>i.q*i.r),total=Math.max(0,sub-(+c.disc||0));
   const paid=c.cnt?total:(c.paid==null?total:Math.min(Math.max(+c.paid||0,0),total));
   const p=b.parties.find(x=>x.id===c.pid);
-  if(!c.cnt&&total-paid>0&&!p)return alert('Udhaar ke liye customer select karein');
+  if(!c.cnt&&total-paid>0&&!p)return alert('Select a customer for credit / ادھار کے لیے کسٹمر منتخب کریں');
   const id=uid(),no=Math.max(0,...b.bills.map(x=>x.no))+1,nt='Bill #'+no;
   items.forEach(i=>{b.stock.find(x=>x.id===i.sid).q-=i.q;b.mv.unshift({id:uid(),sid:i.sid,n:i.n,dir:-1,q:i.q,nt,d:c.d})});
   if(p&&total-paid>0)p.tx.unshift({id:uid(),k:'u',a:total-paid,nt,d:c.d,ref:id});
@@ -267,11 +294,11 @@ function invHTML(b,x){return `<div style="text-align:center"><h2 style="margin:0
   <table style="width:100%;font-size:14px;border-collapse:collapse"><tr class="m"><td>Item</td><td>Qty x Rate</td><td align="right">Amount</td></tr>
   ${x.items.map(i=>`<tr><td>${esc(i.n)}</td><td>${i.q} x ${i.r}</td><td align="right">${rs(i.q*i.r)}</td></tr>`).join('')}</table><hr>
   <div class="r"><span>Discount</span><b>${rs(x.disc)}</b></div><div class="r"><span>Total</span><b>${rs(x.total)}</b></div>
-  <div class="r"><span>Paid</span><b>${rs(x.paid)}</b></div><div class="r"><span>Baqi</span><b class="red">${rs(x.total-x.paid)}</b></div>
-  <p class="m" style="text-align:center">Shukriya! Dobara tashreef laiye</p>`}
-function billView(id){const b=B(),x=b.bills.find(y=>y.id===id);printDoc(invHTML(b,x),`<div class="noprint" style="margin-top:10px"><button class="o w" onclick="delBill('${id}')">🗑 Bill delete karein</button></div>`)}
-function delBill(id){
-  if(!confirm('Bill delete karein? Stock wapis ho jayega aur khata/cash entries bhi hat jayenge.'))return;
+  <div class="r"><span>Paid</span><b>${rs(x.paid)}</b></div><div class="r"><span>Balance / باقی</span><b class="red">${rs(x.total-x.paid)}</b></div>
+  <p class="m" style="text-align:center">Thank you! Please visit again / شکریہ! دوبارہ تشریف لائیں</p>`}
+function billView(id){const b=B(),x=b.bills.find(y=>y.id===id);printDoc(invHTML(b,x),`<div class="noprint" style="margin-top:10px"><button class="o w" onclick="delBill('${id}')">🗑 Delete bill / بل حذف کریں</button></div>`)}
+function delBill(id){if(needLogin())return;
+  if(!confirm('Delete bill? Stock will be restored and linked ledger and cash entries removed. / بل حذف کریں؟ اسٹاک واپس ہوگا اور متعلقہ کھاتے اور کیش اندراجات ہٹ جائیں گے۔'))return;
   const b=B(),x=b.bills.find(y=>y.id===id);
   x.items.forEach(i=>{const s=b.stock.find(y=>y.id===i.sid);if(s)s.q+=i.q});
   b.cash=b.cash.filter(c=>c.ref!==id);b.parties.forEach(p=>p.tx=p.tx.filter(t=>t.ref!==id));
@@ -282,27 +309,27 @@ function vBills(b){
   const t=ctab.bill||'b',L=b.bills.filter(x=>t==='b'?!x.cnt:x.cnt);
   return `${tb('bill',t,[['b','Bills'],['c','Counter Sale']])}
   <div class="c"><span class="m">Total sale (${t==='b'?'Bills':'Counter'})</span><h2 style="margin:4px 0">${rs(sum(L,x=>x.total))}</h2></div>
-  <div class="gr" style="margin-bottom:12px"><button onclick="newBill(false)">+ Naya Bill</button><button class="o" onclick="newBill(true)">+ Counter Sale</button></div>
+  <div class="gr" style="margin-bottom:12px"><button onclick="newBill(false)">+ New Bill / نیا بل</button><button class="o" onclick="newBill(true)">+ Counter Sale</button></div>
   <div class="c">${L.map(x=>{const bal=x.total-x.paid;return `<div class="r" style="cursor:pointer" onclick="billView('${x.id}')"><div><b>#${x.no} · ${esc(x.pn)}</b><div class="m">${x.d}</div></div>
-  <div style="text-align:right"><b>${rs(x.total)}</b><div class="m ${bal>0?'red':'grn'}">${bal>0?'Baqi '+rs(bal):'Paid'}</div></div></div>`}).join('')||'<p class="m">Koi bill nahi</p>'}</div>`;
+  <div style="text-align:right"><b>${rs(x.total)}</b><div class="m ${bal>0?'red':'grn'}">${bal>0?'Balance / باقی '+rs(bal):'Paid'}</div></div></div>`}).join('')||'<p class="m">No bills / کوئی بل نہیں</p>'}</div>`;
 }
 
 /* ---------- staff & expense ---------- */
-function addStaff(){form('Naya Staff',[{k:'n',l:'Naam',req:1},{k:'role',l:'Kaam / Role'},{k:'sal',l:'Monthly Salary (Rs)',t:'number',v:0}],o=>B().staff.unshift({id:uid(),n:o.n,role:o.role,sal:o.sal}))}
+function addStaff(){form('New Staff / نیا عملہ',[{k:'n',l:'Naam',req:1},{k:'role',l:'Role / عہدہ'},{k:'sal',l:'Monthly Salary (Rs)',t:'number',v:0}],o=>B().staff.unshift({id:uid(),n:o.n,role:o.role,sal:o.sal}))}
 function saveExp(o){const b=B(),id=uid();b.exp.unshift({id,cat:o.cat,t:o.t,a:o.a,d:o.d,m:o.m});if(o.m!=='none')b.cash.unshift({id:uid(),t:'out',a:o.a,m:o.m,nt:'Expense: '+o.t,d:o.d,ref:id})}
-function paySal(id){const s=B().staff.find(x=>x.id===id);form('Salary: '+s.n,[{k:'a',l:'Rakam (Rs)',t:'number',v:s.sal,req:1},{k:'m',l:'Payment',o:[['cash','Cash'],['bank','Bank'],['none','Cash book se bahar']]},{k:'d',l:'Tareekh',t:'date',v:td()}],o=>saveExp({cat:'Salary',t:'Salary: '+s.n,a:o.a,m:o.m,d:o.d}))}
+function paySal(id){const s=B().staff.find(x=>x.id===id);form('Salary: '+s.n,[{k:'a',l:'Amount (Rs) / رقم',t:'number',v:s.sal,req:1},{k:'m',l:'Payment',o:[['cash','Cash'],['bank','Bank'],['none','Outside cash book / کیش بک سے باہر']]},{k:'d',l:'Date / تاریخ',t:'date',v:td()}],o=>saveExp({cat:'Salary',t:'Salary: '+s.n,a:o.a,m:o.m,d:o.d}))}
 function vStaff(b){return `<div class="c">${b.staff.map(s=>`<div class="r"><div><b>${esc(s.n)}</b><div class="m">${esc(s.role)} · Salary ${rs(s.sal)}</div></div>
-  <div style="display:flex;gap:5px"><button class="g s" onclick="paySal('${s.id}')">Pay</button><button class="o s" onclick="del('staff','${s.id}')">🗑</button></div></div>`).join('')||'<p class="m">Koi staff nahi</p>'}</div>
-  <button class="w" onclick="addStaff()">+ Naya Staff</button>`}
-function addExp(){form('Naya Expense',[{k:'cat',l:'Expense account (e.g. Bijli, Kiraya, Chai)',req:1},{k:'t',l:'Tafseel',req:1},{k:'a',l:'Rakam (Rs)',t:'number',req:1},{k:'m',l:'Payment',o:[['cash','Cash'],['bank','Bank'],['none','Cash book se bahar']]},{k:'d',l:'Tareekh',t:'date',v:td()}],o=>saveExp(o))}
-function delExp(id){if(!confirm('Expense delete karein?'))return;const b=B();b.exp=b.exp.filter(e=>e.id!==id);b.cash=b.cash.filter(c=>c.ref!==id);persist();closeAll();render()}
+  <div style="display:flex;gap:5px"><button class="g s" onclick="paySal('${s.id}')">Pay</button><button class="o s" onclick="del('staff','${s.id}')">🗑</button></div></div>`).join('')||'<p class="m">No staff / کوئی عملہ نہیں</p>'}</div>
+  <button class="w" onclick="addStaff()">+ New Staff / نیا عملہ</button>`}
+function addExp(){form('New Expense / نیا خرچ',[{k:'cat',l:'Expense account (e.g. Electricity, Rent, Tea) / خرچ کا کھاتہ (مثلاً بجلی، کرایہ، چائے)',req:1},{k:'t',l:'Details / تفصیل',req:1},{k:'a',l:'Amount (Rs) / رقم',t:'number',req:1},{k:'m',l:'Payment',o:[['cash','Cash'],['bank','Bank'],['none','Outside cash book / کیش بک سے باہر']]},{k:'d',l:'Date / تاریخ',t:'date',v:td()}],o=>saveExp(o))}
+function delExp(id){if(needLogin())return;if(!confirm('Delete expense? / خرچ حذف کریں؟'))return;const b=B();b.exp=b.exp.filter(e=>e.id!==id);b.cash=b.cash.filter(c=>c.ref!==id);persist();closeAll();render()}
 function vExp(b){
   const cats={};b.exp.forEach(e=>cats[e.cat]=(cats[e.cat]||0)+e.a);
   return `<div class="c"><span class="m">Total Expense</span><h2 class="red" style="margin:4px 0">${rs(sum(b.exp,e=>e.a))}</h2></div>
-  <div class="c"><b>Expense Accounts</b>${Object.entries(cats).map(([c,v])=>`<div class="r"><span>${esc(c)}</span><b>${rs(v)}</b></div>`).join('')||'<p class="m">Naya expense add karein, account khud ban jayega</p>'}</div>
-  <div class="c"><b>Entries</b>${b.exp.map(e=>`<div class="r"><div><b>${esc(e.t)}</b><div class="m">${e.d} · ${esc(e.cat)} · ${e.m==='none'?'Cash book se bahar':e.m}</div></div>
-  <div><b class="red">${rs(e.a)}</b> <button class="o s" onclick="delExp('${e.id}')">🗑</button></div></div>`).join('')||'<p class="m">Koi expense nahi</p>'}</div>
-  <button class="w" onclick="addExp()">+ Naya Expense</button>`;
+  <div class="c"><b>Expense Accounts</b>${Object.entries(cats).map(([c,v])=>`<div class="r"><span>${esc(c)}</span><b>${rs(v)}</b></div>`).join('')||'<p class="m">Add a new expense and the account will be created automatically / نیا خرچ شامل کریں، کھاتہ خود بن جائے گا</p>'}</div>
+  <div class="c"><b>Entries</b>${b.exp.map(e=>`<div class="r"><div><b>${esc(e.t)}</b><div class="m">${e.d} · ${esc(e.cat)} · ${e.m==='none'?'Outside cash book / کیش بک سے باہر':e.m}</div></div>
+  <div><b class="red">${rs(e.a)}</b> <button class="o s" onclick="delExp('${e.id}')">🗑</button></div></div>`).join('')||'<p class="m">No expenses / کوئی خرچ نہیں</p>'}</div>
+  <button class="w" onclick="addExp()">+ New Expense / نیا خرچ</button>`;
 }
 
 /* ---------- dashboard & home ---------- */
@@ -323,15 +350,15 @@ function vDash(b){
   return `<div class="c r"><b>📊 Dashboard</b><select style="width:auto;margin:0" onchange="per=this.value;render()"><option value="all">Lifetime</option>${months.map(m=>`<option ${m===per?'selected':''}>${m}</option>`).join('')}</select></div>
   <div class="gr" style="margin-bottom:12px"><div class="st">Income<b class="grn">${rs(inc)}</b></div><div class="st">Expense<b class="red">${rs(exp)}</b></div></div>
   <div class="c"><div class="r"><b>Profit</b><b class="${inc-exp>=0?'grn':'red'}">${rs(inc-exp)}</b></div><div class="m">Profit = Income - Expense</div>
-  <svg viewBox="0 0 340 135" width="100%">${bars}</svg><div class="m">Green: income · Red: expense (pichle 6 mahine)</div></div>
+  <svg viewBox="0 0 340 135" width="100%">${bars}</svg><div class="m">Green: income · Red: expense (last 6 months) / سبز: آمدنی · سرخ: خرچ (پچھلے 6 ماہ)</div></div>
   <div class="gr" style="margin-bottom:12px"><div class="st">Receivables<b class="grn">${rs(rec)}</b></div><div class="st">Payables<b class="red">${rs(pay)}</b></div></div>
   <div class="c"><b>💵 Cash Flow</b><div class="gr" style="margin-top:8px"><div class="st">Cash in Hand<b>${rs(cBal(b,'cash'))}</b></div><div class="st">Bank<b>${rs(cBal(b,'bank'))}</b></div></div></div>
   <div class="c"><b>📦 Stock</b><div class="gr" style="margin-top:8px"><div class="st">Available Items<b>${b.stock.filter(i=>i.q>0).length}</b></div><div class="st">Stock Value<b>${rs(sum(b.stock,i=>i.q*i.pr))}</b></div></div></div>
-  <div class="c"><b>🏆 Best Seller</b>${best.map(([n,q])=>`<div class="r"><span>${esc(n)}</span><b>${q} qty</b></div>`).join('')||'<p class="m">Abhi koi sale nahi</p>'}</div>`;
+  <div class="c"><b>🏆 Best Seller</b>${best.map(([n,q])=>`<div class="r"><span>${esc(n)}</span><b>${q} qty</b></div>`).join('')||'<p class="m">No sales yet / ابھی کوئی فروخت نہیں</p>'}</div>`;
 }
 function vHome(b){
   const t=(j,i,l)=>`<div class="tile" onclick="${j}"><i>${i}</i>${l}</div>`;
-  return `<div class="c"><b style="font-size:18px">${esc(b.name)}</b><div class="m">${esc(b.phone)}</div>
+  return `<div class="hero"><div class="hero-t">${esc(b.name)}</div><div class="hero-s">${esc(b.cat||'')} · ${esc(b.phone)}</div>
   <div style="margin-top:8px"><button class="o s" onclick="go('dash')">📊 View Dashboard</button></div></div>
   <h4 class="m" style="margin:4px 0">KHATA</h4><div class="c"><div class="gr3">${t("go('party')",'👥','Party')}${t("go('cash')",'💵','Cash')}${t("go('stock')",'📦','Stock')}${t("go('bills')",'🧾','Bills')}${t("go('staff')",'🪪','Staff')}${t("go('exp')",'💸','Expense')}</div></div>
   <h4 class="m" style="margin:4px 0">MORE</h4><div class="c"><div class="gr3">${t('bizCard()','🪪','Business Card')}${t('binSheet()','🗑','Recycle Bin')}${t('calcSheet()','🧮','Calculator')}${t('backupSheet()','☁','Backup')}${t('settings()','⚙','Settings')}${t('about()','ℹ','About')}</div></div>`;
@@ -342,101 +369,240 @@ function bizCard(){const b=B();printDoc(`<div style="border:2px solid #e8452c;bo
 function binSheet(){
   const bb=B();
   openSheet(`<h3>Recycle Bin</h3>${bb.bin.map((x,k)=>`<div class="r"><div><b>${esc(x.item.n||x.item.nt||x.item.t||'Entry')}</b><div class="m">${x.kind} · ${x.at}</div></div>
-  <div style="display:flex;gap:5px"><button class="s" onclick="restoreBin(${k})">Restore</button><button class="o s" onclick="purgeBin(${k})">✕</button></div></div>`).join('')||'<p class="m">Bin khali hai</p>'}`);
+  <div style="display:flex;gap:5px"><button class="s" onclick="restoreBin(${k})">Restore</button><button class="o s" onclick="purgeBin(${k})">✕</button></div></div>`).join('')||'<p class="m">Recycle Bin is empty / ری سائیکل بن خالی ہے</p>'}`);
 }
-function restoreBin(k){const b=B(),x=b.bin.splice(k,1)[0];b[x.kind].unshift(x.item);persist();closeAll();render()}
-function purgeBin(k){const b=B();b.bin.splice(k,1);persist();closeAll();binSheet()}
+function restoreBin(k){if(needLogin())return;const b=B(),x=b.bin.splice(k,1)[0];b[x.kind].unshift(x.item);persist();closeAll();render()}
+function purgeBin(k){if(needLogin())return;const b=B();b.bin.splice(k,1);persist();closeAll();binSheet()}
 function calcSheet(){openSheet(`<h3>Calculator</h3><input id="cv" style="font-size:24px;text-align:right">
   <div class="gr3">${['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+'].map(k=>`<button class="o" onclick="ck('${k}')">${k}</button>`).join('')}</div>
   <button class="w" style="margin-top:8px" onclick="$('#cv').value=''">C</button>`)}
 function ck(k){const v=$('#cv');if(k==='='){try{if(v.value.trim()&&/^[0-9+\-*/.() ]*$/.test(v.value))v.value=String(Function('return ('+v.value+')')())}catch(e){v.value='Error'}}else v.value+=k}
-function backupSheet(){openSheet(`<h3>Backup / Restore</h3><p class="m">Ye text copy karke WhatsApp ya Drive mein save karein.</p>
+function backupSheet(){openSheet(`<h3>Backup / Restore</h3><p class="m">Copy this text and save it in WhatsApp or Drive. / یہ متن کاپی کرکے واٹس ایپ یا ڈرائیو میں محفوظ کریں۔</p>
   <textarea id="bk" rows="5" readonly>${esc(JSON.stringify(S))}</textarea>
-  <button class="w" onclick="navigator.clipboard?.writeText($('#bk').value).then(()=>alert('Copy ho gaya'))">Copy Backup</button>
-  <h4>Restore</h4><textarea id="rs" rows="4" placeholder="Backup text yahan paste karein"></textarea>
-  <button class="o w" onclick="restore()">Restore karein</button>`)}
-function restore(){
-  try{const n=JSON.parse($('#rs').value);if(!n.biz)throw 0;if(!confirm('Mojooda data replace ho jayega. Theek hai?'))return;S=n;S.cur=S.biz[0].id;persist();closeAll();render()}
-  catch(e){alert('Ghalat backup text')}
+  <button class="w" onclick="navigator.clipboard?.writeText($('#bk').value).then(()=>alert('Copied / کاپی ہوگیا'))">Copy Backup</button>
+  <h4>Restore</h4><textarea id="rs" rows="4" placeholder="Paste backup text here / بیک اپ متن یہاں پیسٹ کریں"></textarea>
+  <button class="o w" onclick="restore()">Restore / بحال کریں</button>`)}
+function restore(){if(needLogin())return;
+  try{const n=JSON.parse($('#rs').value);if(!n.biz)throw 0;if(!confirm('Current data will be replaced. Continue? / موجودہ ڈیٹا تبدیل ہوجائے گا۔ جاری رکھیں؟'))return;S=n;S.cur=S.biz[0].id;persist();closeAll();render()}
+  catch(e){alert('Invalid backup text / غلط بیک اپ متن')}
 }
 function bizSheet(){
-  openSheet(`<h3>Business chunen</h3>${S.biz.map(x=>`<div class="r" style="cursor:pointer" onclick="S.cur='${x.id}';persist();closeAll();render()"><b>${esc(x.name)}</b>
+  openSheet(`<h3>Select business / کاروبار منتخب کریں</h3>${S.biz.map(x=>`<div class="r" style="cursor:pointer" onclick="S.cur='${x.id}';persist();closeAll();render()"><b>${esc(x.name)}</b>
   <div>${x.id===S.cur?'<span class="grn">✓</span> ':''}${S.biz.length>1?`<button class="o s" onclick="event.stopPropagation();delBiz('${x.id}')">🗑</button>`:''}</div></div>`).join('')}
-  <button class="w" style="margin-top:12px" onclick="addBiz()">+ Naya Business</button>`);
+  <button class="w" style="margin-top:12px" onclick="addBiz()">+ New Business / نیا کاروبار</button>`);
 }
-function addBiz(){form('Naya Business',[{k:'n',l:'Business ka naam',req:1}],o=>{const nb=mkBiz(o.n);S.biz.push(nb);S.cur=nb.id})}
-function delBiz(id){if(!confirm('Ye business aur iska sara data delete ho jayega?'))return;S.biz=S.biz.filter(x=>x.id!==id);S.cur=S.biz[0].id;persist();closeAll();render()}
-function editBiz(){const b=B();form('Business info',[{k:'n',l:'Business ka naam',req:1,v:b.name},{k:'ph',l:'Phone',t:'tel',v:b.phone},{k:'addr',l:'Address',v:b.addr}],o=>Object.assign(b,{name:o.n,phone:o.ph,addr:o.addr}))}
-function setPin(){form('PIN lock (4 digits). Khali chhodne se PIN hat jayega',[{k:'p',l:'PIN',t:'password'}],o=>{if(o.p&&!/^\d{4}$/.test(o.p)){alert('4 digits likhein');return}S.pin=o.p||''})}
-function settings(){openSheet(`<h3>Settings</h3>
-  <button class="o w" onclick="closeAll();editBiz()">Business info badlein</button>
-  <button class="o w" style="margin-top:8px" onclick="closeAll();setPin()">${S.pin?'PIN badlein / hatayein':'PIN lock lagayein'}</button>
+function addBiz(){form('New Business / نیا کاروبار',[{k:'n',l:'Business name / کاروبار کا نام',req:1}],o=>{const nb=mkBiz(o.n);S.biz.push(nb);S.cur=nb.id})}
+function delBiz(id){if(needLogin())return;if(!confirm('Delete this business and all its data? / یہ کاروبار اور اس کا سارا ڈیٹا حذف کریں؟'))return;S.biz=S.biz.filter(x=>x.id!==id);S.cur=S.biz[0].id;persist();closeAll();render()}
+function editBiz(){const b=B();form('Business info',[{k:'n',l:'Business name / کاروبار کا نام',req:1,v:b.name},{k:'ph',l:'Phone',t:'tel',v:b.phone},{k:'addr',l:'Address',v:b.addr}],o=>Object.assign(b,{name:o.n,phone:o.ph,addr:o.addr}))}
+function setPin(){form('PIN lock (4 digits). Leave empty to remove / PIN لاک (4 ہندسے)۔ خالی چھوڑنے سے ہٹ جائے گا',[{k:'p',l:'PIN',t:'password'}],o=>{if(o.p&&!/^\d{4}$/.test(o.p)){alert('Enter 4 digits / 4 ہندسے درج کریں');return}S.pin=o.p||''})}
+function settings(){openSheet(`<h3>Settings</h3><p class="m">${esc((S.profile&&S.profile.name)||'')} · ${esc((S.profile&&S.profile.email)||'')}</p>
+  <button class="o w" onclick="closeAll();editBiz()">Edit business info / کاروبار کی معلومات تبدیل کریں</button>
+  <button class="o w" style="margin-top:8px" onclick="closeAll();setPin()">${S.pin?'Change or remove PIN / PIN تبدیل یا ہٹائیں':'Set PIN lock / PIN لاک لگائیں'}</button>
   <button class="o w" style="margin-top:8px" onclick="closeAll();bizSheet()">Business switch / add</button>
   <button class="o w" style="margin-top:8px" onclick="closeAll();backupSheet()">Backup / Restore</button>
   <button class="o w" style="margin-top:8px" onclick="closeAll();about()">About</button>
-  <button class="o w" style="margin-top:8px" onclick="cloudLogout()">Cloud se logout</button>
+  ${CLOUD_USER?'<button class="o w" style="margin-top:8px" onclick="cloudLogout()">Cloud logout / کلاؤڈ سے لاگ آؤٹ</button>':'<button class="w" style="margin-top:8px" onclick="closeAll();needLogin()">Login / Register / لاگ اِن / رجسٹر</button>'}
+  <button class="o w" style="margin-top:8px" onclick="closeAll();enrollBio()">${localStorage.getItem(bioKey())?'Re-register fingerprint / فنگر پرنٹ دوبارہ سیٹ کریں':'Enable fingerprint login / فنگر پرنٹ لاگ اِن فعال کریں'}</button>
   ${S.pin?'<button class="w" style="margin-top:8px" onclick="unlocked=false;closeAll();render()">PIN lock</button>':''}`)}
-function about(){openSheet(`<h3>Easy Khata</h3><p>Version 2.0. Sara data is device ke browser mein save hota hai. Backup ke liye Settings > Backup use karein.</p>`)}
+function about(){openSheet(`<h3>Easy Khata</h3><p>Version 2.0. Your data is saved in this device's browser. Use Settings > Backup for a backup. / آپ کا ڈیٹا اس فون کے براؤزر میں محفوظ ہوتا ہے۔ بیک اپ کے لیے ترتیبات > بیک اپ استعمال کریں۔</p>`)}
 
 /* ---------- main render ---------- */
 const VIEWS={home:vHome,dash:vDash,party:vParty,cash:vCash,stock:vStock,bills:vBills,staff:vStaff,exp:vExp};
 const NAV=[['home','🏠','Home'],['party','👥','Khata'],['cash','💵','Cash'],['stock','📦','Stock'],['bills','🧾','Bills']];
 function render(){
-  if(BOOTING){$('#hd').innerHTML='<span class="t">Easy Khata</span>';$('#nav').innerHTML='';$('#app').innerHTML='<div class="c"><p class="m">Loading...</p></div>';return}
-  if(!CLOUD_USER){loginView();return}
+  if(BOOTING){$('#hd').innerHTML='<span class="t">Easy Khata</span>';$('#nav').innerHTML='';$('#app').innerHTML=spinHTML('Loading... / لوڈ ہو رہا ہے...');return}
+  if(!unlocked&&localStorage.getItem(bioKey())&&!BIO_SKIP){lockBio();return}
   if(!unlocked){
     $('#hd').innerHTML='<span class="t">Easy Khata</span>';$('#nav').innerHTML='';
-    $('#app').innerHTML=`<div class="c" style="margin-top:40px;text-align:center"><h2>🔐 PIN darj karein</h2>
+    $('#app').innerHTML=`<div class="c" style="margin-top:40px;text-align:center"><h2>🔐 Enter PIN / PIN درج کریں</h2>
     <input id="pin" type="password" inputmode="numeric" maxlength="4" style="text-align:center;font-size:24px">
-    <button class="w" onclick="if($('#pin').value===S.pin){unlocked=true;render()}else alert('Ghalat PIN')">Login</button></div>`;
+    <button class="w" onclick="if($('#pin').value===S.pin){unlocked=true;render()}else alert('Incorrect PIN / غلط PIN')">Login</button></div>`;
     return;
   }
   const b=B();
   $('#hd').innerHTML=`<span class="t" onclick="bizSheet()">${esc(b.name)} ▾</span><button onclick="settings()">⚙</button>`;
   const back=tab!=='home'?`<button class="o s" style="margin-bottom:10px" onclick="go('home')">← Home</button>`:'';
-  $('#app').innerHTML=back+VIEWS[tab](b);
+  $('#app').innerHTML=(CLOUD_USER?'':guestBanner())+back+VIEWS[tab](b);
   $('#nav').innerHTML=NAV.map(([k,i,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${i}<br>${l}</button>`).join('');
 }
 function go(t){tab=t;closeAll();render();window.scrollTo(0,0)}
-function loginView(){
-  $('#hd').innerHTML='<span class="t">Easy Khata</span>';$('#nav').innerHTML='';
-  $('#app').innerHTML=`<div class="c" style="margin-top:30px"><h2>🔐 Login</h2><p class="m">Email par 6 digit ka code bheja jayega</p>
-  <label class="m">Email</label><input id="em" type="email" value="${esc(LOGIN_EMAIL)}" placeholder="aap@gmail.com">
-  <button class="w" onclick="sendCode()">Code bhejein</button>
-  <div ${LOGIN_SENT?'':'hidden'} style="margin-top:12px"><label class="m">Code</label><input id="ec" inputmode="numeric">
-  <button class="w" onclick="verifyCode()">Login</button></div></div>`;
-}
+function loginHTML(){return `<h3>🔐 Login / Register / لاگ اِن / رجسٹر</h3>
+  <p class="m">New customers can create an account here. A 6-digit code will be emailed. Your data is linked to this account and appears on any phone you log into with the same email. / نئے صارفین یہیں سے اکاؤنٹ بنا سکتے ہیں۔ ای میل پر 6 ہندسوں کا کوڈ بھیجا جائے گا۔ آپ کا ڈیٹا اس اکاؤنٹ سے منسلک ہے اور اسی ای میل سے کسی بھی فون پر لاگ اِن کرنے پر دستیاب ہوگا۔</p>
+  <label class="m">Email</label><input id="em" type="email" value="${esc(LOGIN_EMAIL)}" placeholder="your@email.com">
+  <button class="w" onclick="sendCode()">Send code / کوڈ بھیجیں</button>
+  <div ${LOGIN_SENT?'':'hidden'} style="margin-top:12px"><label class="m">6-digit code / 6 ہندسوں کا کوڈ</label><input id="ec" inputmode="numeric"><button class="w" onclick="verifyCode()">Login</button></div>
+  <button class="o w" style="margin-top:8px" onclick="closeAll()">Later / بعد میں</button>`}
+function showLogin(){if(document.querySelector('.ov'))sheetSet(loginHTML());else $('#app').innerHTML=loginHTML()}
+function needLogin(){if(CLOUD_USER)return false;closeAll();openSheet(loginHTML());return true}
+function guestBanner(){return `<div class="c" style="border:1px solid #f29a2e"><b>You are not logged in / آپ لاگ اِن نہیں ہیں</b><div class="m">An account is needed to save data. Log in or register so your data is saved to the cloud and available on other phones. / ڈیٹا محفوظ کرنے کے لیے اکاؤنٹ درکار ہے۔ لاگ اِن یا رجسٹر کریں تاکہ ڈیٹا کلاؤڈ پر محفوظ ہو اور دوسرے فونز پر بھی دستیاب ہو۔</div><button class="w" style="margin-top:8px" onclick="needLogin()">Login / Register / لاگ اِن / رجسٹر</button></div>`}
 async function sendCode(){
   LOGIN_EMAIL=$('#em').value.trim();
-  if(!LOGIN_EMAIL)return alert('Email likhein');
-  try{await Cloud.sendOtp(LOGIN_EMAIL);LOGIN_SENT=true;loginView();alert('Code email par bhej diya gaya')}
-  catch(e){alert('Code nahi bheja ja saka: '+e.message)}
+  if(!LOGIN_EMAIL)return alert('Enter email / ای میل درج کریں');
+  try{await Cloud.sendOtp(LOGIN_EMAIL);LOGIN_SENT=true;showLogin();alert('Code sent to your email. Check inbox and spam. / کوڈ آپ کی ای میل پر بھیج دیا گیا۔ ان باکس اور اسپیم دونوں چیک کریں۔')}
+  catch(e){alert(friendly(e))}
 }
 async function verifyCode(){
+  const code=$('#ec').value.trim();
+  if(!code)return alert('Enter the code / کوڈ درج کریں');
   try{
-    await Cloud.verifyOtp(LOGIN_EMAIL,$('#ec').value.trim());
+    await Cloud.verifyOtp(LOGIN_EMAIL,code);
     const s=await Cloud.session();CLOUD_USER=s.user;
-    await pullCloud();unlocked=!S.pin;LOGIN_SENT=false;render();
-  }catch(e){alert('Login nahi hua: '+e.message)}
+    closeAll();spinner('Aap ka data load ho raha hai... / آپ کا ڈیٹا لوڈ ہو رہا ہے...');
+    await pullCloud();unlocked=true;LOGIN_SENT=false;
+    closeAll();render();
+    if(!S.profile)profileForm();
+  }catch(e){alert(friendly(e))}
 }
+// Agar phone par pending (offline) changes hain to wo cloud par bhejay, warna cloud ka data load karein
 async function pullCloud(){
-  const c=await Cloud.load();
-  if(c&&c.biz&&c.biz.length)S=c;
-  else await Cloud.save(S);
+  const uid=CLOUD_USER.id;
+  if(localStorage.getItem('ek_owner')!==uid)wipeLocal();
+  localStorage.setItem('ek_owner',uid);
+  if(localStorage.getItem('ek_dirty')==='1'){
+    await Cloud.save(S);
+    localStorage.removeItem('ek_dirty');
+  }else{
+    const c=await Cloud.load();
+    if(c&&c.biz&&c.biz.length)S=c;else await Cloud.save(S);
+  }
   if(!S.biz.find(b=>b.id===S.cur))S.cur=S.biz[0].id;
   localStorage.setItem(K,JSON.stringify(S));
 }
 async function boot(){
-  try{const s=await Cloud.session();if(s){CLOUD_USER=s.user;await pullCloud()}}
-  catch(e){alert('Connection error: '+e.message)}
-  BOOTING=false;unlocked=!S.pin;render();
+  try{
+    const s=await Cloud.session();
+    if(s){CLOUD_USER=s.user;await pullCloud()}
+    else wipeLocal();
+  }catch(e){showError('Data sync nahi ho saka: '+friendly(e))}
+  BOOTING=false;
+  unlocked=!CLOUD_USER||(!S.pin&&!localStorage.getItem(bioKey()));
+  render();
+  if(CLOUD_USER&&unlocked&&!S.profile)profileForm();
 }
 async function cloudLogout(){
-  if(!confirm('Logout karein? Aap ka data cloud par safe hai.'))return;
-  await Cloud.logout();CLOUD_USER=null;localStorage.removeItem(K);
-  S={pin:'',cur:null,biz:[mkBiz('Mera Karobar')]};S.cur=S.biz[0].id;
+  await flushSync();
+  if(localStorage.getItem('ek_dirty')==='1'&&!confirm('Some data is not yet saved to the cloud. Log out anyway? If you do not log in again, this data will be removed from this phone. / کچھ ڈیٹا ابھی کلاؤڈ پر محفوظ نہیں ہوا۔ پھر بھی لاگ آؤٹ کریں؟ دوبارہ لاگ اِن نہ کرنے پر یہ ڈیٹا اس فون سے ہٹ جائے گا۔'))return;
+  if(!confirm('Log out? / لاگ آؤٹ کریں؟'))return;
+  await Cloud.logout();CLOUD_USER=null;
+  localStorage.removeItem(K);localStorage.removeItem('ek_dirty');
+  S={pin:'',cur:null,biz:[mkBiz('My Business / میرا کاروبار')]};S.cur=S.biz[0].id;
   closeAll();LOGIN_SENT=false;render();
 }
+
+let BIO_SKIP=false;
+const toB64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const fromB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const rnd=()=>crypto.getRandomValues(new Uint8Array(32));
+
+// Registration profile: naam, business, category, mobile, PIN (business data auto-fill)
+function profileForm(){
+  form('Your profile (fill once) / آپ کی پروفائل (ایک بار بھریں)',[
+    {k:'name',l:'Your name / آپ کا نام',req:1},
+    {k:'phone',l:'Mobile number',t:'tel',req:1},
+    {k:'biz',l:'Business name / کاروبار کا نام',req:1},
+    {k:'cat',l:'Business category / کاروبار کی قسم',o:[['kiryana','General store (Kiryana) / کریانہ / جنرل اسٹور'],['garments','Garments / Cloth / گارمنٹس / کپڑا'],['mobile','Mobile / Electronics / موبائل / الیکٹرانکس'],['medical','Medical store / میڈیکل اسٹور'],['restaurant','Restaurant / Food / ریسٹورنٹ / کھانا'],['hardware','Hardware'],['other','Other']]},
+    {k:'pin',l:'4-digit PIN (to open app) / 4 ہندسوں کا PIN',t:'password',req:1}
+  ],o=>{
+    if(!/^\d{4}$/.test(o.pin)){alert('PIN must be 4 digits. Re-enter. / PIN 4 ہندسوں کا ہونا چاہیے۔ دوبارہ درج کریں۔');return}
+    S.profile={name:o.name,phone:o.phone,email:CLOUD_USER.email,cat:o.cat,created:td()};
+    const b=B();b.name=o.biz;b.phone=o.phone;b.cat=o.cat;
+    S.pin=o.pin;
+  });
+}
+
+// Fingerprint (device biometric) enroll: is phone par ek dafa
+async function enrollBio(){
+  if(!window.PublicKeyCredential){alert('Fingerprint is not supported on this phone or browser / اس فون یا براؤزر میں فنگر پرنٹ سپورٹ نہیں ہے');return}
+  try{
+    const cred=await navigator.credentials.create({publicKey:{
+      challenge:rnd(),
+      rp:{name:'Easy Khata'},
+      user:{id:new TextEncoder().encode(CLOUD_USER.id),name:CLOUD_USER.email,displayName:(S.profile&&S.profile.name)||'Khata'},
+      pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+      authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},
+      timeout:60000}});
+    localStorage.setItem(bioKey(),toB64(cred.rawId));
+    alert('Fingerprint enabled. Next time you can log in with fingerprint. / فنگر پرنٹ فعال ہو گیا۔ اگلی بار فنگر پرنٹ سے لاگ اِن ہوگا۔');
+    render();
+  }catch(e){alert('Fingerprint setup failed: / فنگر پرنٹ سیٹ نہیں ہو سکا: '+e.message)}
+}
+async function bioUnlock(){
+  const id=localStorage.getItem(bioKey());if(!id)return;
+  try{
+    await navigator.credentials.get({publicKey:{challenge:rnd(),allowCredentials:[{type:'public-key',id:fromB64(id)}],userVerification:'required',timeout:60000}});
+    unlocked=true;render();
+  }catch(e){alert('Fingerprint not matched. Try again. / فنگر پرنٹ میچ نہیں ہوا۔ دوبارہ کوشش کریں۔')}
+}
+function lockBio(){
+  $('#hd').innerHTML='<span class="t">Easy Khata</span>';$('#nav').innerHTML='';
+  $('#app').innerHTML=`<div class="c" style="margin-top:40px;text-align:center"><h2>🔐 Easy Khata</h2>
+  <p class="m">${esc((S.profile&&S.profile.name)||'')}</p>
+  <button class="w" onclick="bioUnlock()">👆 Unlock with fingerprint / فنگر پرنٹ سے کھولیں</button>
+  ${S.pin?'<button class="o w" style="margin-top:8px" onclick="BIO_SKIP=true;render()">Unlock with PIN / PIN سے کھولیں</button>':''}
+  <button class="o w" style="margin-top:8px" onclick="lockReset()">Log in again with email / ای میل سے دوبارہ لاگ اِن کریں</button></div>`;
+}
+async function lockReset(){
+  if(!confirm('You will need to log in again with email. Continue? / ای میل سے دوبارہ لاگ اِن کرنا ہوگا۔ جاری رکھیں؟'))return;
+  await flushSync();
+  localStorage.removeItem(bioKey());BIO_SKIP=false;
+  await Cloud.logout();CLOUD_USER=null;unlocked=true;render();
+}
+
+/* ---------- Language toggle: Urdu ya English, ek waqt mein ek ---------- */
+let LANG=localStorage.getItem('ek_lang')||'ur';
+const BI_RE=/^(.*?) \/ ([\u0600-\u06FF].*)$/s;
+function pickLang(s){const m=s.match(BI_RE);if(!m)return s;return LANG==='ur'?m[2]:m[1]}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.documentElement.dir=LANG==='ur'?'rtl':'ltr';
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+    const p=n.parentNode&&n.parentNode.nodeName;
+    return (p==='SCRIPT'||p==='STYLE')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+  const list=[];while(w.nextNode())list.push(w.currentNode);
+  list.forEach(n=>{if(n.__o===undefined)n.__o=n.nodeValue;const v=pickLang(n.__o);if(n.nodeValue!==v)n.nodeValue=v});
+  const hd=$('#hd');
+  if(hd&&!$('#langBtn'))hd.insertAdjacentHTML('beforeend','<button id="langBtn" onclick="toggleLang()"></button>');
+  const lb=$('#langBtn');if(lb)lb.textContent=LANG==='ur'?'EN':'اردو';
+}
+function toggleLang(){LANG=LANG==='ur'?'en':'ur';localStorage.setItem('ek_lang',LANG);applyLang()}
+const _render=render;
+render=function(){_render();applyLang()};
+const _openSheet=openSheet;
+openSheet=function(h){_openSheet(h);applyLang()};
+const _sheetSet=sheetSet;
+sheetSet=function(h){_sheetSet(h);applyLang()};
+const _alert=window.alert.bind(window),_confirm=window.confirm.bind(window);
+window.alert=m=>_alert(pickLang(String(m)));
+window.confirm=m=>_confirm(pickLang(String(m)));
+
+/* ---------- Auth, local cache aur sync helpers ---------- */
+function bioKey(){return 'ek_bio:'+(CLOUD_USER?CLOUD_USER.id:'guest')}
+function freshState(){const s={pin:'',cur:null,biz:[mkBiz('My Business / میرا کاروبار')]};s.cur=s.biz[0].id;return s}
+function wipeLocal(){[K,'ek_dirty','ek_owner'].forEach(k=>localStorage.removeItem(k));S=freshState()}
+function spinHTML(msg){return `<div class="c" style="text-align:center;margin-top:60px"><div class="spin"></div><p class="m">${msg}</p></div>`}
+function spinner(msg){$('#app').innerHTML=spinHTML(msg);applyLang()}
+let _toastT=null;
+function showError(msg){const t=$('#toast');if(!t)return;t.textContent=msg;applyLang();t.classList.add('show');clearTimeout(_toastT);_toastT=setTimeout(()=>t.classList.remove('show'),6000)}
+function friendly(e){
+  const m=(e&&e.message)||String(e);
+  if(/row-level security|permission denied|policy/i.test(m))return 'Access denied, check Supabase RLS policy / رسائی مسترد، Supabase پالیسی چیک کریں';
+  if(/fetch|network|Failed to/i.test(m))return 'Cannot reach Supabase server. Check internet, turn off VPN or ad-blocker, and confirm the Supabase project is active / Supabase سرور تک رسائی نہیں۔ انٹرنیٹ، VPN اور ایڈ بلاکر بند کریں اور Supabase پروجیکٹ فعال ہونے کی تصدیق کریں';
+  if(/JWT|expired|not authenticated/i.test(m))return 'Session expired, log in again / سیشن ختم، دوبارہ لاگ اِن کریں';
+  if(/size|too large|payload/i.test(m))return 'Data limit reached (free plan) / ڈیٹا کی حد پوری ہو گئی';
+  return m+' / خرابی';
+}
+// Auth state: kisi aur tab/token expiry par logout ho to local data foran saaf
+sb.auth.onAuthStateChange((event)=>{
+  if(event==='SIGNED_OUT'&&CLOUD_USER){
+    CLOUD_USER=null;wipeLocal();BIO_SKIP=false;unlocked=true;BOOTING=false;render();
+  }
+});
+// Dusre device par change ho to wapas aane par naya data load ho (pending changes ho to nahi)
+document.addEventListener('visibilitychange',async()=>{
+  if(document.visibilityState!=='visible'||!CLOUD_USER)return;
+  if(_pending||localStorage.getItem('ek_dirty')==='1'||document.querySelector('.ov'))return;
+  try{await pullCloud();render()}catch(e){showError(friendly(e))}
+});
 
 boot();
 </script>
